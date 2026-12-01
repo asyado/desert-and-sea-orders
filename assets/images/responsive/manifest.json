@@ -1,0 +1,375 @@
+[
+  {
+    "width": 528,
+    "height": 420,
+    "source": "assets/images/desert-sea-logo-reference.png",
+    "original": "assets/images/desert-sea-logo-reference.png",
+    "variants": [
+      {
+        "height": 41,
+        "width": 52,
+        "src": "assets/images/responsive/desert-sea-logo-reference-52.png"
+      },
+      {
+        "height": 48,
+        "width": 60,
+        "src": "assets/images/responsive/desert-sea-logo-reference-60.png"
+      },
+      {
+        "height": 64,
+        "width": 80,
+        "src": "assets/images/responsive/desert-sea-logo-reference-80.png"
+      },
+      {
+        "height": 83,
+        "width": 104,
+        "src": "assets/images/responsive/desert-sea-logo-reference-104.png"
+      },
+      {
+        "height": 95,
+        "width": 120,
+        "src": "assets/images/responsive/desert-sea-logo-reference-120.png"
+      },
+      {
+        "height": 127,
+        "width": 160,
+        "src": "assets/images/responsive/desert-sea-logo-reference-160.png"
+      },
+      {
+        "height": 420,
+        "width": 528,
+        "src": "assets/images/desert-sea-logo-reference.png"
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 1536,
+    "source": "assets/images/desert-sea-hero-branded.jpg",
+    "original": "assets/images/desert-sea-hero-branded.jpg",
+    "variants": [
+      {
+        "height": 480,
+        "width": 320,
+        "src": "assets/images/responsive/desert-sea-hero-branded-320.jpg"
+      },
+      {
+        "height": 720,
+        "width": 480,
+        "src": "assets/images/responsive/desert-sea-hero-branded-480.jpg"
+      },
+      {
+        "height": 960,
+        "width": 640,
+        "src": "assets/images/responsive/desert-sea-hero-branded-640.jpg"
+      },
+      {
+        "height": 1440,
+        "width": 960,
+        "src": "assets/images/responsive/desert-sea-hero-branded-960.jpg"
+      },
+      {
+        "height": 1536,
+        "width": 1024,
+        "src": "assets/images/desert-sea-hero-branded.jpg"
+      }
+    ]
+  },
+  {
+    "width": 1536,
+    "height": 1024,
+    "source": "assets/images/desert-sea-cups-branded.png",
+    "original": "assets/images/desert-sea-cups-branded.png",
+    "variants": [
+      {
+        "height": 213,
+        "width": 320,
+        "src": "assets/images/responsive/desert-sea-cups-branded-320.png"
+      },
+      {
+        "height": 320,
+        "width": 480,
+        "src": "assets/images/responsive/desert-sea-cups-branded-480.png"
+      },
+      {
+        "height": 427,
+        "width": 640,
+        "src": "assets/images/responsive/desert-sea-cups-branded-640.png"
+      },
+      {
+        "height": 640,
+        "width": 960,
+        "src": "assets/images/responsive/desert-sea-cups-branded-960.png"
+      },
+      {
+        "height": 853,
+        "width": 1280,
+        "src": "assets/images/responsive/desert-sea-cups-branded-1280.png"
+      },
+      {
+        "height": 1024,
+        "width": 1536,
+        "src": "assets/images/desert-sea-cups-branded.png"
+      }
+    ]
+  },
+  {
+    "width": 1254,
+    "height": 1254,
+    "source": "assets/images/coffee-beans.png",
+    "original": "assets/images/coffee-beans.png",
+    "variants": [
+      {
+        "height": 320,
+        "width": 320,
+        "src": "assets/images/responsive/coffee-beans-320.jpg"
+      },
+      {
+        "height": 480,
+        "width": 480,
+        "src": "assets/images/responsive/coffee-beans-480.jpg"
+      },
+      {
+        "height": 640,
+        "width": 640,
+        "src": "assets/images/responsive/coffee-beans-640.jpg"
+      },
+      {
+        "height": 960,
+        "width": 960,
+        "src": "assets/images/responsive/coffee-beans-960.jpg"
+      },
+      {
+        "height": 1254,
+        "width": 1254,
+        "src": "assets/images/responsive/coffee-beans-1254.jpg"
+      }
+    ]
+  },
+  {
+    "width": 1254,
+    "height": 1254,
+    "source": "assets/images/coffee-beans-bowl.png",
+    "original": "assets/images/coffee-beans-bowl.png",
+    "variants": [
+      {
+        "height": 320,
+        "width": 320,
+        "src": "assets/images/responsive/coffee-beans-bowl-320.jpg"
+      },
+      {
+        "height": 480,
+        "width": 480,
+        "src": "assets/images/responsive/coffee-beans-bowl-480.jpg"
+      },
+      {
+        "height": 640,
+        "width": 640,
+        "src": "assets/images/responsive/coffee-beans-bowl-640.jpg"
+      },
+      {
+        "height": 960,
+        "width": 960,
+        "src": "assets/images/responsive/coffee-beans-bowl-960.jpg"
+      },
+      {
+        "height": 1254,
+        "width": 1254,
+        "src": "assets/images/responsive/coffee-beans-bowl-1254.jpg"
+      }
+    ]
+  },
+  {
+    "width": 1254,
+    "height": 1254,
+    "source": "assets/images/coffee-beans-cup.png",
+    "original": "assets/images/coffee-beans-cup.png",
+    "variants": [
+      {
+        "height": 320,
+        "width": 320,
+        "src": "assets/images/responsive/coffee-beans-cup-320.jpg"
+      },
+      {
+        "height": 480,
+        "width": 480,
+        "src": "assets/images/responsive/coffee-beans-cup-480.jpg"
+      },
+      {
+        "height": 640,
+        "width": 640,
+        "src": "assets/images/responsive/coffee-beans-cup-640.jpg"
+      },
+      {
+        "height": 960,
+        "width": 960,
+        "src": "assets/images/responsive/coffee-beans-cup-960.jpg"
+      },
+      {
+        "height": 1254,
+        "width": 1254,
+        "src": "assets/images/responsive/coffee-beans-cup-1254.jpg"
+      }
+    ]
+  },
+  {
+    "width": 1536,
+    "height": 1024,
+    "source": "assets/images/desert-sea-merch-branded.jpg",
+    "original": "assets/images/desert-sea-merch-branded.jpg",
+    "variants": [
+      {
+        "height": 213,
+        "width": 320,
+        "src": "assets/images/responsive/desert-sea-merch-branded-320.jpg"
+      },
+      {
+        "height": 320,
+        "width": 480,
+        "src": "assets/images/responsive/desert-sea-merch-branded-480.jpg"
+      },
+      {
+        "height": 427,
+        "width": 640,
+        "src": "assets/images/responsive/desert-sea-merch-branded-640.jpg"
+      },
+      {
+        "height": 640,
+        "width": 960,
+        "src": "assets/images/responsive/desert-sea-merch-branded-960.jpg"
+      },
+      {
+        "height": 853,
+        "width": 1280,
+        "src": "assets/images/responsive/desert-sea-merch-branded-1280.jpg"
+      },
+      {
+        "height": 1024,
+        "width": 1536,
+        "src": "assets/images/desert-sea-merch-branded.jpg"
+      }
+    ]
+  },
+  {
+    "width": 902,
+    "height": 902,
+    "source": "assets/images/delonghi-maestro.jpg",
+    "original": "assets/images/delonghi-maestro.jpg",
+    "variants": [
+      {
+        "height": 320,
+        "width": 320,
+        "src": "assets/images/responsive/delonghi-maestro-320.jpg"
+      },
+      {
+        "height": 480,
+        "width": 480,
+        "src": "assets/images/responsive/delonghi-maestro-480.jpg"
+      },
+      {
+        "height": 640,
+        "width": 640,
+        "src": "assets/images/responsive/delonghi-maestro-640.jpg"
+      },
+      {
+        "height": 902,
+        "width": 902,
+        "src": "assets/images/delonghi-maestro.jpg"
+      }
+    ]
+  },
+  {
+    "width": 754,
+    "height": 800,
+    "source": "assets/images/lelit-pl042-hires.jpg",
+    "original": "assets/images/lelit-pl042.jpg",
+    "variants": [
+      {
+        "height": 340,
+        "width": 320,
+        "src": "assets/images/responsive/lelit-pl042-320.jpg"
+      },
+      {
+        "height": 509,
+        "width": 480,
+        "src": "assets/images/responsive/lelit-pl042-480.jpg"
+      },
+      {
+        "height": 679,
+        "width": 640,
+        "src": "assets/images/responsive/lelit-pl042-640.jpg"
+      },
+      {
+        "height": 800,
+        "width": 754,
+        "src": "assets/images/lelit-pl042-hires.jpg"
+      }
+    ]
+  },
+  {
+    "width": 800,
+    "height": 767,
+    "source": "assets/images/jura-ena8-hires.jpg",
+    "original": "assets/images/jura-ena8.jpg",
+    "variants": [
+      {
+        "height": 307,
+        "width": 320,
+        "src": "assets/images/responsive/jura-ena8-320.jpg"
+      },
+      {
+        "height": 460,
+        "width": 480,
+        "src": "assets/images/responsive/jura-ena8-480.jpg"
+      },
+      {
+        "height": 614,
+        "width": 640,
+        "src": "assets/images/responsive/jura-ena8-640.jpg"
+      },
+      {
+        "height": 767,
+        "width": 800,
+        "src": "assets/images/jura-ena8-hires.jpg"
+      }
+    ]
+  },
+  {
+    "width": 1448,
+    "height": 1086,
+    "source": "assets/images/illustrated-map-v3.png",
+    "original": "assets/images/illustrated-map-v3.png",
+    "variants": [
+      {
+        "height": 240,
+        "width": 320,
+        "src": "assets/images/responsive/illustrated-map-v3-320.jpg"
+      },
+      {
+        "height": 360,
+        "width": 480,
+        "src": "assets/images/responsive/illustrated-map-v3-480.jpg"
+      },
+      {
+        "height": 480,
+        "width": 640,
+        "src": "assets/images/responsive/illustrated-map-v3-640.jpg"
+      },
+      {
+        "height": 720,
+        "width": 960,
+        "src": "assets/images/responsive/illustrated-map-v3-960.jpg"
+      },
+      {
+        "height": 960,
+        "width": 1280,
+        "src": "assets/images/responsive/illustrated-map-v3-1280.jpg"
+      },
+      {
+        "height": 1086,
+        "width": 1448,
+        "src": "assets/images/responsive/illustrated-map-v3-1448.jpg"
+      }
+    ]
+  }
+]

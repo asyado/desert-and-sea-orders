@@ -1,0 +1,14 @@
+<div class="admin__actions"><?php if ($definition['create']): ?><a class="admin-button" href="<?= e(siteUrl('admin/?section=' . $section . '&action=edit')) ?>">Добавить</a><?php endif ?>
+<?php if ($definition['archive']): ?><a class="admin-button admin-button--quiet" href="<?= e(siteUrl('admin/?section=' . $section . ($archived ? '' : '&archived=1'))) ?>"><?= $archived ? 'Активные записи' : 'Архив' ?></a><?php endif ?><span>Всего: <?= (int)$total ?></span></div>
+<?php if ($definition['table'] === 'products'): ?><p class="admin__hint">Зёрна: названия, фото, описания и цены 250 г / 500 г / 1 кг. Посуда и одежда: чашки, термосы, фартуки, футболки, гейзерные кофеварки и френч-прессы. Отметку демонстрационной цены снимайте только после проверки.</p><?php endif ?>
+<?php if (!$rows): ?><p class="admin__empty"><?= $archived ? 'В архиве пока нет записей.' : 'Пока нет записей. Добавьте первую.' ?></p><?php else: ?>
+<div class="admin__table-wrap"><table class="admin-table"><caption class="admin__sr">Записи раздела <?= e($title) ?></caption><thead><tr><th scope="col">Название</th><th scope="col">Состояние / данные</th><th scope="col">Действия</th></tr></thead><tbody>
+<?php foreach ($rows as $row): ?><tr><th scope="row"><?= e($row['name']) ?></th><td><?php if (isset($row['price'])): ?><?= e($definition['table'] === 'products' ? formatMoney((int)$row['price']) . ($row['category'] === 'beans' ? ' / ' . $row['unit'] : '') : $row['price'] . ' ₪') ?> · <?php endif ?>
+<?php if (isset($row['date'])): ?><?= e($row['date']) ?> · <?php endif ?>
+<?php if (isset($row['closed'])): ?><?= $row['closed'] ? 'Закрыто' : e($row['opens'] . '–' . $row['closes']) ?><?php elseif (isset($row['visible'])): ?><?= $row['visible'] ? 'На сайте' : 'Скрыто' ?><?php endif ?></td>
+<td><div class="admin__row-actions"><?php if (!$archived): ?><a class="admin__link" href="<?= e(siteUrl('admin/?section=' . $section . '&action=edit&id=' . $row['id'])) ?>">Редактировать</a><?php endif ?>
+<?php if ($definition['archive']): ?><a class="admin__link" href="<?= e(siteUrl('admin/?section=' . $section . '&action=archive&id=' . $row['id'])) ?>"><?= $archived ? 'Восстановить' : 'В архив' ?></a><?php endif ?></div></td></tr><?php endforeach ?>
+</tbody></table></div><?php endif ?>
+<nav class="admin__pagination" aria-label="Страницы списка"><span>Страница <?= (int)$page ?> из <?= (int)$pages ?></span>
+<?php if ($page > 1): ?><a class="admin__link" href="<?= e(siteUrl('admin/?section=' . $section . '&archived=' . (int)$archived . '&page=' . ($page - 1))) ?>">Назад</a><?php endif ?>
+<?php if ($page < $pages): ?><a class="admin__link" href="<?= e(siteUrl('admin/?section=' . $section . '&archived=' . (int)$archived . '&page=' . ($page + 1))) ?>">Далее</a><?php endif ?></nav>

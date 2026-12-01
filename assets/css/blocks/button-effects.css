@@ -1,0 +1,12 @@
+.button { position: relative; overflow: hidden; isolation: isolate; }
+.button::before { position: absolute; inset: -100% -30%; z-index: -1; background: currentColor; opacity: var(--button-sheen-opacity); transform: translateX(-120%) rotate(-25deg); transition: transform var(--motion-detail); pointer-events: none; content: ''; }
+.button:hover::before, .button:focus-visible::before { transform: translateX(120%) rotate(-25deg); }
+.button span[aria-hidden='true'] { display: inline-block; transition: transform var(--motion-detail); }
+.button:hover span[aria-hidden='true'], .button:focus-visible span[aria-hidden='true'] { transform: translate(var(--button-arrow-shift), calc(-1 * var(--button-arrow-shift))); }
+.text-link span[aria-hidden='true'] { display: inline-block; transition: transform var(--motion-detail); }
+.text-link:hover span[aria-hidden='true'], .text-link:focus-visible span[aria-hidden='true'] { transform: translateY(var(--button-arrow-shift)); }
+@media (prefers-reduced-motion: reduce) {
+ .button::before { display: none; }
+ .button span[aria-hidden='true'], .text-link span[aria-hidden='true'] { transition: none; }
+ .button:hover span[aria-hidden='true'], .button:focus-visible span[aria-hidden='true'], .text-link:hover span[aria-hidden='true'], .text-link:focus-visible span[aria-hidden='true'] { transform: none; }
+}

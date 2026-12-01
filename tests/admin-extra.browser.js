@@ -1,0 +1,74 @@
+async page => {
+ const credentials = __CREDENTIALS__;
+ const origin = 'http://localhost:8080';
+ const results = [];
+ const assert = (condition, text) => { if (!condition) throw new Error(text); };
+ await page.goto(origin+'/admin/');
+ await page.locator('#field-username').fill(credentials.username);
+ await page.locator('#field-password').fill(credentials.password);
+ await page.getByRole('button',{name:'Войти',exact:true}).click();
+ await page.waitForURL('**/admin/');
+ // Verify weekly hours editing without changing the source schedule.
+ await page.goto(origin+'/admin/?section=hours&action=edit&id=1');
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await page.waitForURL('**section=hours');
+ await page.goto(origin+'/admin/?section=exceptions&action=edit');
+ await page.locator('#field-name').fill('QA special date');
+ await page.locator('#field-date').fill('2099-01-02');
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await page.waitForURL('**section=exceptions');
+ const publicTab = await page.context().newPage();
+ await publicTab.goto(origin+'/');
+ assert((await publicTab.locator('.contacts__info').textContent()).includes('QA special date'), 'Exception on landing');
+ results.push('Weekly hours save and special date on landing');
+ await page.goto(origin+'/admin/?section=seo');
+ const originalTitle=await page.locator('#field-seo_title').inputValue();
+ await page.locator('#field-seo_title').fill('<script>QA</script>');
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await publicTab.reload();
+ assert(await publicTab.title() === '<script>QA</script>', 'SEO text escaped');
+ await page.locator('#field-seo_title').fill(originalTitle);
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await page.goto(origin+'/admin/?section=password');
+ await page.locator('#field-current_password').fill(credentials.password);
+ await page.locator('#field-new_password').fill(credentials.password);
+ await page.locator('#field-repeat_password').fill(credentials.password);
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ assert((await page.locator('[data-flash]').textContent()).includes('Пароль изменён'), 'Password change');
+ results.push('SEO escaping and password change');
+ // Stale product check: keep beans in cart while it becomes unavailable.
+ await publicTab.evaluate(()=>localStorage.clear()); await publicTab.reload();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('Цены актуальны'));
+ await publicTab.locator('[data-add-product="1"]').click();
+ await page.goto(origin+'/admin/?section=products&action=edit&id=1');
+ await page.locator('#field-available').uncheck();
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await publicTab.locator('[data-cart-open]').click();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-count]').textContent === '0');
+ await publicTab.locator('[data-cart-close]').click();
+ await page.goto(origin+'/admin/?section=products&action=edit&id=1');
+ await page.locator('#field-available').check();
+ await page.getByRole('button',{name:'Сохранить',exact:true}).click();
+ await publicTab.reload();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('Цены актуальны'));
+ await publicTab.context().setOffline(true);
+ await publicTab.locator('[data-cart-open]').click();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('Не удалось'));
+ await publicTab.context().setOffline(false);
+ await publicTab.locator('[data-cart-refresh]').click();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('Цены актуальны'));
+ await publicTab.locator('[data-cart-close]').click();
+ results.push('Unavailable product removed; offline message and recovery');
+ await publicTab.evaluate(() => localStorage.setItem('desert-sea-cart-v1:/catalog.json','bad-json'));
+ await publicTab.reload();
+ await publicTab.locator('[data-cart-open]').click();
+ await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('повреждено'));
+ await publicTab.evaluate(()=>localStorage.clear());
+ await publicTab.close();
+ await page.getByRole('button',{name:'Выйти',exact:true}).click();
+ for (const path of ['/storage/site.sqlite','/config/seed.json','/templates/landing.tpl','/bin/setup.php','/info.php','/.backups/before-admin.zip']) {
+  assert((await page.request.get(origin+path)).status() === 403, 'Private path '+path);
+ }
+ results.push('Corrupt storage handled and six private paths denied');
+ return results;
+}

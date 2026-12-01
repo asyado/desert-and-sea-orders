@@ -1,0 +1,6 @@
+<fieldset class="admin-packages" id="<?= e($field['id']) ?>" aria-describedby="<?= e($field['id']) ?>-error" <?= $field['error'] ? 'aria-invalid="true" tabindex="-1"' : '' ?>>
+<legend><?= e($field['label']) ?></legend><p class="admin-field__hint">Включите нужные фасовки и укажите цену каждой. Фотография и описание общие для всех размеров.</p>
+<?php foreach ($field['packages'] as $package): ?><div class="admin-packages__row" data-package-row>
+<label class="admin-field__check" for="package-enabled-<?= (int)$package['weight'] ?>"><input type="checkbox" id="package-enabled-<?= (int)$package['weight'] ?>" name="package_enabled[<?= (int)$package['weight'] ?>]" value="1" <?= $package['enabled'] ? 'checked' : '' ?> data-package-enabled><?= e($package['label']) ?></label>
+<div><label class="admin-field__label" for="package-price-<?= (int)$package['weight'] ?>">Цена <?= e($package['label']) ?>, ₪</label><input class="admin-field__input" id="package-price-<?= (int)$package['weight'] ?>" name="package_prices[<?= (int)$package['weight'] ?>]" type="text" inputmode="decimal" value="<?= e($package['price']) ?>" autocomplete="off" aria-describedby="<?= e($field['id']) ?>-error" data-package-price></div>
+</div><?php endforeach ?></fieldset>

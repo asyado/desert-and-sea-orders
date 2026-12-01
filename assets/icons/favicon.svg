@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <title>DESERT &amp; SEA</title>
+  <path fill="#f3ecdf" d="M0 0h100v100H0z"/>
+  <path fill="#ceb184" d="M15 39C21 19 33 12 49 12c22 0 38 17 38 40 0 4-1 8-3 11-8-11-18-13-28-12-16 2-31-3-41-12Z"/>
+  <path fill="none" stroke="#f3ecdf" stroke-width="5" stroke-linecap="round" d="M29 48c-9-8-8-19 1-24 9-5 19-1 20 6 1 7-6 10-8 6"/>
+  <path fill="#2b8c8a" d="M14 44c9 12 22 15 36 13 15-3 24-3 33 9l-3 6C68 61 58 62 45 65c-13 2-23 1-31-5-2-5-2-11 0-16Z"/>
+  <path fill="#2b8c8a" d="M16 67c10 7 22 9 35 5 11-4 19-2 28 2-8 11-18 17-30 17-15 0-26-8-33-24Z"/>
+</svg>

@@ -1,0 +1,3 @@
+/* The empty rule is owned by the Customizer through CSSOM, never style attributes. */
+:root {}
+html {}

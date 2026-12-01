@@ -1,0 +1,6 @@
+/dist/
+/.playwright-cli/
+/*.zip
+/.env
+/.env.*
+!/.env.example

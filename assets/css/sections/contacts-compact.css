@@ -1,0 +1,26 @@
+.contacts__layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-lg); align-items: center; }
+.contacts__layout .location-map { margin-top: 0; width: 100%; max-width: var(--location-map-width); }
+.location-map .location-map__illustration { width: 100%; height: auto; }
+.location-map .location-map__heading { padding: var(--space-sm); }
+.location-map .location-map__caption { padding: var(--space-sm); }
+.contacts__layout .contacts__details { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin-block: var(--space-md); }
+.contacts__details address { grid-column: 1 / -1; }
+.contacts__layout > * { min-width: 0; }
+.contacts__info h2 { font-size: calc(clamp(3rem, 4.2vw, 4.8rem) * var(--heading-scale) * var(--h2-scale)); }
+.contacts__bottom { flex-direction: column; align-items: flex-start; gap: var(--space-sm); }
+@media (max-width: 60rem) {
+ .contacts__layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+ .contacts__layout .contacts__details { grid-template-columns: 1fr; }
+}
+@media (max-width: 46rem) {
+ .contacts__layout { grid-template-columns: 1fr; }
+ .contacts__info { grid-row: 1; }
+ .contacts__layout .contacts__details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 30rem) { .contacts__layout .contacts__details { grid-template-columns: 1fr; } }
+
+.contacts__social p { margin: 0 0 var(--space-xs); font-size: var(--machines-caption-size); color: var(--aqua-soft); }
+.contacts__social-links { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+.contacts__social-links a { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 2.75rem; padding: var(--space-xs) var(--space-sm); border: 1px solid var(--social-border); border-radius: var(--radius-pill); font-size: var(--machines-caption-size); text-decoration: none; transition: background-color var(--motion), color var(--motion); }
+.contacts__social-links a:hover, .contacts__social-links a:focus-visible { background: var(--social-hover-bg); color: var(--social-hover-color); }
+.contacts__social-links a:active { transform: translateY(1px); }

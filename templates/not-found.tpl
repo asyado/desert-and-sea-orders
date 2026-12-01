@@ -1,0 +1,1 @@
+<!doctype html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Страница не найдена"><title>Страница не найдена · DESERT &amp; SEA</title></head><body><main><h1>Страница не найдена</h1><a href="<?= e(siteUrl()) ?>">На главную</a></main></body></html>

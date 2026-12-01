@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <meta name="description" content="Локальная лаборатория оформления лендинга DESERT & SEA.">
+ <meta name="robots" content="noindex, nofollow">
+ <title>Customizer · DESERT &amp; SEA</title>
+ <link rel="icon" type="image/svg+xml" href="assets/icons/customizer.svg">
+ <link rel="stylesheet" href="assets/css/customizer.css">
+ <script type="module" src="assets/js/main.js"></script>
+</head>
+<body class="tweaker" data-customizer>
+ <header class="tweaker__toolbar" data-toolbar>
+  <div class="tweaker__identity"><span class="tweaker__mark" aria-hidden="true">▦</span><div><h1>DESERT &amp; SEA</h1><p>Лаборатория оформления</p></div></div>
+  <div class="tweaker__viewport-label"><label for="viewport">Предпросмотр</label>
+   <select id="viewport" data-viewport><option value="auto">По ширине области</option><option value="320">320 px</option><option value="390">390 px</option><option value="768">768 px</option><option value="1147">1147 px</option><option value="1440">1440 px</option></select>
+  </div>
+  <div class="tweaker__history"><button type="button" data-action="undo" disabled>Отменить</button><button type="button" data-action="redo" disabled>Повторить</button><button type="button" data-action="original" aria-pressed="false" disabled>Оригинал</button></div>
+  <button class="tweaker__toggle" type="button" data-action="open" aria-expanded="true" aria-controls="tools" disabled>Настройки</button>
+ </header>
+ <div class="tweaker__workspace" data-workspace>
+  <main class="tweaker__preview" data-preview>
+   <nav class="tweaker__sections" aria-label="Разделы предпросмотра" data-sections><button type="button" data-section="top" disabled>Hero</button><button type="button" data-section="menu" disabled>Меню</button><button type="button" data-section="home-coffee" disabled>Зёрна</button><button type="button" data-section="homeware" disabled>Посуда</button><button type="button" data-section="machines" disabled>Техника</button><button type="button" data-section="contacts" disabled>Контакты</button><span data-preview-label>Живой предпросмотр</span></nav>
+   <div class="tweaker__stage" data-stage tabindex="0" aria-label="Область предпросмотра с горизонтальной прокруткой">
+    <iframe class="tweaker__frame" data-frame title="Лендинг DESERT & SEA" src="./"></iframe>
+   </div>
+  </main>
+  <aside class="tweaker__panel" id="tools" aria-labelledby="tools-title" data-panel>
+   <div class="tweaker__panel-heading"><div><p class="tweaker__kicker">ВАШ ЭКСПЕРИМЕНТ</p><h2 id="tools-title">Оформление</h2></div><button type="button" data-action="close" aria-label="Закрыть настройки" disabled>✕</button></div>
+   <div class="tweaker__summary"><span data-count>0 изменений</span><button type="button" data-action="reset-all" disabled>Сбросить всё</button></div>
+   <p class="tweaker__hint">Изменения видны сразу и остаются только у вас.</p>
+   <div data-controls></div>
+   <details class="tweaker__group" data-save-group data-static-group="save" open><summary aria-expanded="true">Сохранение и экспорт</summary><div class="tweaker__group-body">
+    <label for="variant-name">Название варианта</label><input id="variant-name" data-variant-name type="text" maxlength="80" autocomplete="off" value="Мой вариант">
+    <div class="tweaker__actions"><button type="button" data-action="save-variant" disabled>Сохранить вариант</button><button type="button" data-action="rename-variant" disabled>Переименовать</button></div>
+    <label for="variants">Сохранённые варианты</label><select id="variants" data-variants><option value="">Выберите вариант</option></select>
+    <button type="button" data-action="delete-variant" disabled>Удалить выбранный вариант</button>
+    <button type="button" data-action="restore-variant" hidden disabled>Вернуть удалённый вариант</button>
+    <div class="tweaker__actions"><button type="button" data-action="export-json" disabled>Скачать JSON</button><button type="button" data-action="export-css" disabled>Скачать CSS</button><button type="button" data-action="copy-css" disabled>Копировать CSS</button></div>
+    <label for="import-file">Импорт JSON · до 150 КБ</label><input type="file" id="import-file" data-import accept="application/json,.json" aria-describedby="import-error"><p id="import-error" class="tweaker__error" data-import-error role="alert"></p>
+    <p class="tweaker__hint">CSS содержит только изменения. Для постоянного дизайна перенесите значения в <code>assets/css/base/vars.css</code> либо подключите экспорт после <code>styles.css</code>. Сначала проверьте все ширины.</p>
+   </div></details>
+   <details class="tweaker__group" data-static-group="contrast"><summary aria-expanded="false">Проверка контраста</summary><div class="tweaker__group-body"><p class="tweaker__hint">WCAG AA: 4,5:1 для обычного текста, 3:1 для крупного. Предупреждения не мешают эксперименту.</p><div data-contrast></div></div></details>
+   <p class="tweaker__storage" data-storage role="status">Загрузка исходного оформления…</p>
+  </aside>
+ </div>
+ <div class="tweaker__notice" data-notify role="status" aria-live="polite" aria-atomic="true"></div>
+ <noscript>Для работы Customizer включите JavaScript. <a href="./">Открыть лендинг</a>.</noscript>
+</body>
+</html>
+

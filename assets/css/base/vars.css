@@ -1,0 +1,138 @@
+:root {
+	--ink: #183537;
+	--ink-muted: #4b6261;
+	--paper: #f3ecdf;
+	--paper-deep: #e8e0d2;
+	--aqua: #2b8c8a;
+	--aqua-deep: #155d62;
+	--aqua-dark: #123f45;
+	--aqua-soft: #c3dfd8;
+	--line: #bbcac3;
+	--light-line: #54858a;
+	--display: "Cormorant Garamond", Georgia, serif;
+	--body: "Manrope", Arial, sans-serif;
+	--container: 82rem;
+	--gutter: clamp(1rem, 3vw, 3rem);
+	--space-xs: 0.5rem;
+	--space-sm: 1rem;
+	--space-md: 1.5rem;
+	--space-lg: 2.5rem;
+	--space-xl: clamp(3rem, 6vw, 6rem);
+	--space-section: clamp(3rem, 5vw, 5rem);
+	--radius-image: var(--hero-radius) var(--hero-radius) var(--hero-radius-bottom) var(--hero-radius-bottom);
+	--radius-small: 1rem;
+	--radius-pill: 99rem;
+	--motion: 180ms ease;
+	--heading-size: clamp(3rem, 5vw, 5.75rem);
+	--hero-tile-line: color-mix(in srgb, var(--aqua) calc(var(--hero-grid-alpha) * 100%), transparent);
+	--hero-tile-size: 1.8rem;
+	--hero-label-angle: -8deg;
+	--menu-panel-bg: var(--paper);
+	--menu-panel-line: #c8d7ce;
+	--button-primary-bg: var(--aqua-deep);
+	--button-primary-color: var(--paper);
+	--button-primary-hover-bg: var(--aqua-dark);
+	--button-light-bg: var(--paper);
+	--button-light-color: var(--aqua-dark);
+	--button-light-hover-bg: var(--aqua-soft);
+ /* Typography: scales preserve all original responsive expressions. */
+ --heading-weight: 500; --heading-scale: 1; --heading-line: 0.85; --heading-tracking: -0.055em;
+ --body-weight: 400; --body-scale: 1; --body-line: 1.6; --body-tracking: 0em;
+ --h1-line: 1; --h2-line: 1; --hero-radius-bottom: 1.5rem;
+ --h1-scale: 1; --h2-scale: 1; --h3-scale: 1;
+ --h3-line: 1; --h3-tracking: 0em;
+ --lead-scale: 1; --lead-line: 1.85; --lead-tracking: 0em;
+ --caption-scale: 1; --caption-weight: 700; --caption-tracking: 0.13em;
+ --nav-scale: 1; --nav-weight: 700; --nav-tracking: 0.08em;
+ --text-width: 38rem; --heading-gap: 0rem; --paragraph-gap: 0rem;
+ /* Semantic surfaces and links. */
+ --cafe-bg: var(--aqua-deep); --homeware-bg: var(--aqua-soft); --contacts-bg: var(--aqua-dark);
+ --link-color: inherit;
+ /* Buttons. */
+ --button-scale: 1; --button-weight: 700; --button-tracking: 0.06em;
+ --button-pad-y: 1rem; --button-pad-x: 1.5rem; --button-height: 3.2rem;
+ --button-border-width: 1px; --button-shadow-y: 0px; --button-shadow-blur: 0px; --button-shadow-alpha: 0;
+ --button-primary-hover-color: var(--button-primary-color);
+ --button-light-hover-color: var(--button-light-color);
+ /* Cards retain their flat baseline. */
+ --card-round: 0rem; --card-padding: 0rem; --card-border-width: 0px; --card-border-color: var(--line);
+ --card-shadow-x: 0px; --card-shadow-y: 0px; --card-shadow-blur: 0px; --card-shadow-alpha: 0;
+ /* Layout: bounded on mobile. */
+ --gutter-scale: 1; --section-scale: 1; --column-scale: 1; --card-gap-scale: 1; --density: 1;
+ /* Hero. */
+ --hero-ratio: 1.12; --hero-gap-scale: 1; --hero-image-scale: 1; --hero-radius: 10rem;
+ --hero-crop-x: 50%; --hero-crop-y: 0%; --hero-grid-alpha: 0.22;
+ --hero-label-scale: 1; --hero-sun-opacity: 1; --hero-waves-opacity: 1;
+ /* Images (the illustrated map is deliberately excluded). */
+ --image-radius: 1.2rem; --image-fit: cover; --image-x: 50%; --image-y: 50%; --image-ratio-scale: 1;
+}
+
+/* Local Customizer chrome: independent of the preview document. */
+:root {
+ --tweaker-bg: #e9edeb; --tweaker-panel-bg: #f9faf8; --tweaker-field-bg: #ffffff;
+ --tweaker-ink: #183537; --tweaker-muted: #536a69; --tweaker-line: #d4ddda;
+ --tweaker-accent: #155d62; --tweaker-selected-bg: #e0efea; --tweaker-error: #a12a25;
+ --tweaker-warning-bg: #fff2dc; --tweaker-warning-ink: #78500e;
+ --tweaker-focus: #147c88; --tweaker-backdrop: rgb(15 37 39 / 35%);
+ --tweaker-font: Arial, Helvetica, sans-serif; --tweaker-mono: "Courier New", monospace;
+ --tweaker-panel-width: 23rem; --tweaker-radius: 0.4rem;
+ --tweaker-xs: 0.25rem; --tweaker-sm: 0.5rem; --tweaker-md: 0.75rem; --tweaker-lg: 1rem; --tweaker-xl: 1.5rem;
+ --tweaker-font-xs: 0.7rem; --tweaker-font-sm: 0.78rem; --tweaker-font-md: 0.86rem; --tweaker-font-lg: 1.35rem;
+}
+
+/* Official brand asset. */
+:root { --logo-width: 5rem; --logo-mobile-width: 3.75rem; --footer-logo-width: 3.25rem; --site-header-height: 4.5rem; --site-header-button-height: 2.5rem; --site-header-nav-size: 0.65rem; }
+
+/* Landing movement and decorative layers. */
+:root {
+ --coffee-ribbon-bg: var(--aqua-dark); --coffee-ribbon-color: var(--paper);
+ --coffee-ribbon-accent: var(--aqua-soft); --coffee-ribbon-cup: #d6b38c;
+ --coffee-ribbon-runner-width: 5rem; --coffee-ribbon-runner-height: 4rem; --coffee-ribbon-stride-duration: 360ms;
+ --coffee-ribbon-duration: 14s;
+ --coffee-ribbon-padding: 0.4rem;
+ --button-sheen-opacity: 0.15; --button-arrow-shift: 0.2rem;
+ --motion-detail: 420ms cubic-bezier(.2,.7,.25,1);
+ --bean-card-hover-lift: -0.4rem; --bean-card-hover-zoom: 1.045;
+ --homeware-decor-line: color-mix(in srgb, var(--aqua-deep) 6%, transparent);
+ --homeware-decor-size: 4rem;
+ --location-map-width: 40rem;
+ --section-compact-space: clamp(2.5rem, 4vw, 4rem);
+ --cafe-formats-width: 24rem;
+ --cafe-decor-color: var(--paper); --cafe-decor-opacity: 0.07; --cafe-decor-size: clamp(15rem, 30vw, 26rem);
+ --beans-decor-color: var(--aqua-deep); --beans-decor-opacity: 0.07; --beans-decor-size: clamp(17rem, 32vw, 28rem);
+ --homeware-merch-radius: 1rem; --homeware-caption-size: 0.7rem;
+}
+
+/* Photo, background illustration and arrival motion. */
+:root { --hero-beans-opacity: 0.09; --hero-beans-height: clamp(5.5rem, 9vw, 8rem); --hero-beans-size: clamp(16rem, 36vw, 34rem); --machines-brand-size: 1.65rem; --machines-caption-size: 0.7rem; --reveal-distance: 2rem; --reveal-blur: 3px; --motion-reveal: 850ms cubic-bezier(.16,1,.3,1); --social-border: var(--light-line); --social-hover-bg: var(--paper); --social-hover-color: var(--aqua-dark); }
+
+/* Admin and shop: canonical component tokens */
+:root {
+ --admin-bg: var(--paper); --admin-surface: #fffdf7; --admin-color: var(--ink);
+ --admin-muted: var(--ink-muted); --admin-line: #a5bbb4; --admin-accent: var(--aqua-deep);
+ --admin-hover-bg: var(--aqua-soft); --admin-error: #9b2828; --admin-success-bg: #d5e7df;
+ --admin-radius: .75rem; --admin-space-xs: .35rem; --admin-space-sm: .75rem; --admin-space: 1.25rem; --admin-space-lg: 2rem;
+ --admin-title-font: Georgia, serif; --admin-font: Arial, sans-serif; --admin-font-size: 1rem; --admin-small: .85rem; --admin-title-size: clamp(2rem, 4vw, 3.5rem);
+ --admin-line-height: 1.5; --admin-width: 88rem; --admin-form-width: 48rem; --admin-nav-width: 14rem;
+ --admin-input-height: 2.75rem; --admin-border: 1px; --admin-focus: 3px; --admin-opacity-disabled: .55;
+ --admin-toast-offset: 1rem; --admin-overlay: #123f4570; --admin-z-toast: 100; --admin-dialog-width: 32rem;
+ --shop-button-bg: var(--aqua-deep); --shop-button-color: var(--paper); --shop-button-border: var(--aqua-deep);
+ --shop-button-hover-bg: var(--aqua-dark); --shop-button-hover-color: var(--paper); --shop-button-active-bg: var(--ink);
+ --shop-button-disabled-bg: var(--ink-muted); --shop-button-disabled-color: var(--paper);
+ --shop-input-bg: var(--paper); --shop-input-color: var(--ink); --shop-input-border: var(--line);
+ --shop-space: 1rem; --shop-gap: 1.5rem; --shop-small: .8rem; --shop-radius: .75rem; --shop-height: 2.75rem;
+ --shop-title: 2.5rem; --shop-dialog-width: 40rem; --shop-dialog-height: 85dvh; --shop-overlay: #123f4580;
+ --shop-surface: var(--paper); --shop-ink: var(--ink); --shop-muted: var(--ink-muted);
+ --shop-card-image-height: 14rem; --shop-toast-z: 200; --shop-toast-offset: 1rem;
+}
+.dark-mode {
+ --admin-bg: var(--aqua-dark); --admin-surface: #164a50; --admin-color: #f3ecdf; --admin-muted: #d0dfd8;
+ --admin-line: #89b5ac; --admin-accent: #d0eae3; --admin-hover-bg: #24686b; --admin-error: #ffb8b8; --admin-success-bg: #205b50;
+ --shop-button-bg: #c3dfd8; --shop-button-color: #123f45; --shop-button-border: #c3dfd8;
+ --shop-button-hover-bg: #e4f1ec; --shop-button-hover-color: #123f45; --shop-button-active-bg: #a8cbc3;
+ --shop-button-disabled-bg: #4b6261; --shop-button-disabled-color: #f3ecdf;
+ --shop-input-bg: #164a50; --shop-input-color: #f3ecdf; --shop-input-border: #89b5ac;
+ --shop-surface: #123f45; --shop-ink: #f3ecdf; --shop-muted: #d0dfd8;
+}
+
+:root { --admin-package-label-width: 5rem; }

@@ -1,0 +1,1 @@
+<p><?= e($message) ?></p><a class="admin__link" href="<?= e(siteUrl('admin/')) ?>">Открыть админку</a>

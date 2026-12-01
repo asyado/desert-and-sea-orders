@@ -1,0 +1,13 @@
+/storage/*
+!/storage/.htaccess
+!/storage/.gitkeep
+/uploads/*
+!/uploads/.htaccess
+!/uploads/.gitkeep
+/.backups/
+/.playwright-cli/
+/dist/
+/config/local.php
+/tests/.runtime/
+
+/qa-catalog-preview/

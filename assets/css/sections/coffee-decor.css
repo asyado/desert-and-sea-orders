@@ -1,0 +1,42 @@
+.homeware { position: relative; isolation: isolate; overflow: hidden; }
+.homeware::before { position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(ellipse at 50% 0%, transparent 68%, var(--homeware-decor-line) 69%, var(--homeware-decor-line) 70%, transparent 71%), radial-gradient(ellipse at 50% 100%, transparent 68%, var(--homeware-decor-line) 69%, var(--homeware-decor-line) 70%, transparent 71%); background-size: var(--homeware-decor-size) var(--homeware-decor-size); mask-image: linear-gradient(90deg, transparent, black); pointer-events: none; content: ''; }
+.homeware__grid { position: relative; }
+.homeware__collection { border-radius: var(--radius-small); }
+.machines__intro { min-width: 0; }
+
+.cafe__formats { width: min(100%, var(--cafe-formats-width)); min-width: 0; margin-inline: auto; }
+.cafe__formats-image { width: 100%; height: auto; }
+.homeware__collection .homeware__illustration { margin-bottom: 0; border-radius: var(--homeware-merch-radius); }
+.homeware__caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-sm); font-size: var(--homeware-caption-size); }
+.homeware__caption span { color: var(--ink-muted); }
+.machines.section { padding-block: calc(var(--section-compact-space) * var(--section-scale) * var(--density)); }
+@media (max-width: 60rem) {
+ .beans .beans__intro { grid-template-columns: 1fr; }
+}
+
+/* Quiet vector ornaments remain behind opaque menu panels and card photographs. */
+.cafe, .beans { position: relative; isolation: isolate; }
+.cafe { overflow: hidden; }
+.cafe::before, .cafe__menu-column:first-child::before { position: absolute; z-index: -1; width: var(--cafe-decor-size); height: var(--cafe-decor-size); background: var(--cafe-decor-color); opacity: var(--cafe-decor-opacity); mask: url("../../images/cafe-outline.svg") center / contain no-repeat; pointer-events: none; content: ""; }
+.cafe::before { top: var(--space-sm); right: var(--space-lg); }
+.cafe__menu-column:first-child { position: relative; isolation: isolate; }
+.cafe__menu-column:first-child::before { bottom: 0; left: 0; }
+.beans::before { position: absolute; z-index: -1; top: var(--space-sm); right: 0; width: min(100%, var(--beans-decor-size)); height: var(--beans-decor-size); background: var(--beans-decor-color); opacity: var(--beans-decor-opacity); mask: url("../../images/beans-outline.svg") center / contain no-repeat; pointer-events: none; content: ""; }
+.beans .beans__intro { align-items: start; }
+
+.machines { position: relative; isolation: isolate; }
+
+
+/* Three product photos; the quiet ornament belongs to the section background. */
+.machines__gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-top: var(--space-lg); }
+.machines__item { min-width: 0; }
+.machines__image-frame { display: block; position: relative; aspect-ratio: 1; overflow: hidden; background: var(--paper); isolation: isolate; }
+.machines__illustration { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.machines__item:first-child .machines__illustration { inset: auto; left: -22.5%; top: -12%; width: 145%; height: 145%; max-width: none; }
+.machines__caption { position: relative; background: var(--paper); border-top: 1px solid var(--line); padding-top: var(--space-sm); font-family: var(--display); font-size: var(--machines-brand-size); line-height: 1.2; }
+.machines__caption span { display: block; margin-top: var(--space-xs); font-family: var(--body); color: var(--ink-muted); font-size: var(--machines-caption-size); line-height: 1.5; }
+@media (max-width: 46rem) { .machines__gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-sm); } }
+
+.hero__content::before { display: block; width: min(100%, var(--hero-beans-size)); height: var(--hero-beans-height); margin-bottom: var(--space-md); background: var(--aqua-deep); opacity: var(--hero-beans-opacity); mask: url("../../images/hero-beans-outline.svg") left center / contain no-repeat; pointer-events: none; content: ""; }
+.machines__image-frame:hover .machines__illustration { filter: contrast(1.04); }
+.machines__image-frame:focus-visible { outline: 3px solid var(--aqua); outline-offset: 3px; }

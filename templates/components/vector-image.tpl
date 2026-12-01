@@ -1,0 +1,1 @@
+<img class="<?= e($class) ?>" src="<?= e(siteUrl($image['src'])) ?>" width="<?= (int)$image['width'] ?>" height="<?= (int)$image['height'] ?>" alt="<?= e($image['alt'] ?? '') ?>" <?= $eager ? 'fetchpriority="high"' : 'loading="lazy"' ?>>

@@ -1,0 +1,31 @@
+{
+  "profile": "product-admin",
+  "sourceRoots": [
+    "templates/admin",
+    "assets/css/blocks/admin.css",
+    "assets/css/blocks/shop.css",
+    "assets/js/modules/admin-forms.js",
+    "assets/js/modules/cart.js",
+    "assets/js/modules/admin-catalog.js",
+    "templates/components/product.tpl",
+    "templates/admin/packages.tpl"
+  ],
+  "locale": "ru-RU",
+  "canonicalMap": "UX-CONTRACT.md",
+  "requiredCapabilities": [
+    "Select/Listbox",
+    "Form",
+    "Scrollbar",
+    "Toast",
+    "CRUD",
+    "Date"
+  ],
+  "ownership": {
+    "Select/Listbox": "native",
+    "Date": "native"
+  },
+  "evidence": {
+    "crudFullFlow": "tests/catalog.browser.js",
+    "failurePaths": "tests/catalog.php"
+  }
+}

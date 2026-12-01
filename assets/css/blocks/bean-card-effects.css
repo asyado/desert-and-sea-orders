@@ -1,0 +1,13 @@
+.bean-card { transition: transform var(--motion-detail), border-color var(--motion-detail); }
+.bean-card__visual { overflow: hidden; border-radius: var(--image-radius); }
+.bean-card__visual .bean-card__image { transition: transform var(--motion-detail); }
+.bean-card__content h3 { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.15em; transition: color var(--motion-detail), text-decoration-color var(--motion-detail); }
+@media (hover: hover) {
+ .bean-card:hover { transform: translateY(var(--bean-card-hover-lift)); border-color: var(--aqua-deep); }
+ .bean-card:hover .bean-card__image { transform: scale(var(--bean-card-hover-zoom)); }
+ .bean-card:hover h3 { color: var(--aqua-deep); text-decoration-color: currentColor; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .bean-card, .bean-card__visual .bean-card__image, .bean-card__content h3 { transition: none; }
+ .bean-card:hover, .bean-card:hover .bean-card__image { transform: none; }
+}

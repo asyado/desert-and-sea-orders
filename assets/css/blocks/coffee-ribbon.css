@@ -1,0 +1,26 @@
+/* Decorative coffee runner: continuous travel, no textual marquee. */
+.coffee-ribbon { background: var(--coffee-ribbon-bg); color: var(--coffee-ribbon-color); }
+.coffee-ribbon__window { overflow: hidden; padding-block: var(--coffee-ribbon-padding); }
+.coffee-ribbon__track { width: max-content; }
+.coffee-ribbon__track.is-running { animation: coffee-ribbon-travel var(--coffee-ribbon-duration) linear infinite; }
+.coffee-ribbon__track.is-paused { animation-play-state: paused; }
+@keyframes coffee-ribbon-travel { from { transform: translateX(calc(-1 * var(--coffee-ribbon-runner-width))); } to { transform: translateX(100vw); } }
+@media (prefers-reduced-motion: reduce) {
+ .coffee-ribbon__track.is-running { animation: none; transform: none; margin-inline: auto; }
+}
+.coffee-ribbon__runner { display: block; flex-shrink: 0; width: var(--coffee-ribbon-runner-width); height: var(--coffee-ribbon-runner-height); overflow: visible;  }
+.coffee-ribbon__runner-shirt { fill: var(--coffee-ribbon-accent); stroke: var(--coffee-ribbon-accent); }
+.coffee-ribbon__runner-cup { fill: var(--coffee-ribbon-cup); stroke: var(--coffee-ribbon-color); }
+.coffee-ribbon__runner-leg { transform-origin: 32px 36px; }
+.coffee-ribbon__runner-arm { transform-origin: 29px 23px; }
+.coffee-ribbon__track.is-running .coffee-ribbon__runner-leg { animation: coffee-ribbon-stride var(--coffee-ribbon-stride-duration) ease-in-out infinite alternate; }
+.coffee-ribbon__track.is-running .coffee-ribbon__runner-leg--back { animation-direction: alternate-reverse; }
+.coffee-ribbon__track.is-running .coffee-ribbon__runner-body { animation: coffee-ribbon-bounce var(--coffee-ribbon-stride-duration) ease-in-out infinite; }
+.coffee-ribbon__track.is-running .coffee-ribbon__runner-arm { animation: coffee-ribbon-arm var(--coffee-ribbon-stride-duration) ease-in-out infinite alternate; }
+.coffee-ribbon__track.is-paused .coffee-ribbon__runner * { animation-play-state: paused; }
+@keyframes coffee-ribbon-stride { from { transform: rotate(-25deg); } to { transform: rotate(25deg); } }
+@keyframes coffee-ribbon-bounce { 0%, 50%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(-2px); } }
+@keyframes coffee-ribbon-arm { from { transform: rotate(-12deg); } to { transform: rotate(18deg); } }
+@media (prefers-reduced-motion: reduce) {
+ .coffee-ribbon__track.is-running .coffee-ribbon__runner * { animation: none; }
+}

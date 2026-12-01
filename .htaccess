@@ -1,0 +1,22 @@
+DirectoryIndex index.php
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(?:app|config|templates|storage|docs|tests|bin|html-landing-starter|\.backups|\.agents|\.codex)(?:/|$) - [F,L,NC]
+RewriteRule (^|/)\. - [F,L]
+RewriteRule ^(?:info\.php|.*\.(?:zip|sqlite|sqlite3|db|sql|log|md|bak))$ - [F,L,NC]
+RewriteRule ^index\.html$ ./ [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L,QSA]
+<IfModule mod_headers.c>
+ Header always set X-Content-Type-Options nosniff
+ Header set Cache-Control "no-cache, max-age=0, must-revalidate"
+</IfModule>
+<IfModule mod_expires.c>
+ ExpiresActive Off
+</IfModule>
+<IfModule mod_mime.c>
+ AddType application/manifest+json .webmanifest
+ AddType text/javascript .js
+ AddType image/webp .webp
+</IfModule>

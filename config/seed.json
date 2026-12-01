@@ -1,0 +1,683 @@
+{
+  "settings": {
+    "seo_title": "DESERT & SEA · Кофейня и кофе для дома в Эйлате",
+    "seo_description": "DESERT & SEA в Эйлате: кофе в кофейне и с собой, зёрна, посуда и техника для дома.",
+    "hero_eyebrow": "DESERT & SEA · Эйлат",
+    "hero_title": "Кофе на месте,\nс собой",
+    "hero_description": "Зайдите за чашкой кофе и чем-нибудь к ней. Выберите зёрна для дома, а с помолом и способом приготовления поможет бариста.",
+    "hero_caption": "встречаемся\nу стойки",
+    "cafe_eyebrow": "В кофейне и с собой",
+    "cafe_title": "Что вам",
+    "beans_eyebrow": "Зёрна и молотый кофе",
+    "beans_title": "Найдите свою смесь.",
+    "beans_description": "Расскажите бариста, как вы готовите кофе и какой вкус любите. Поможем выбрать зёрна и помол для эспрессо, фильтра или гейзерной кофеварки.",
+    "homeware_eyebrow": "Посуда и ручное приготовление",
+    "homeware_title": "Домашний ритуал",
+    "homeware_description": "Чашки и термосы, гейзерные кофеварки и френч-прессы. Соберите вещи под свой привычный способ приготовления или выберите подарок.",
+    "contacts_eyebrow": "До встречи в Эйлате",
+    "contacts_title": "Заходите",
+    "hero_image": {
+      "src": "assets/images/responsive/desert-sea-hero-branded-480.jpg",
+      "width": 1024,
+      "height": 1536,
+      "variants": [
+        {
+          "src": "assets/images/responsive/desert-sea-hero-branded-320.jpg",
+          "width": 320,
+          "height": 480
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-hero-branded-480.jpg",
+          "width": 480,
+          "height": 720
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-hero-branded-640.jpg",
+          "width": 640,
+          "height": 960
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-hero-branded-960.jpg",
+          "width": 960,
+          "height": 1440
+        },
+        {
+          "src": "assets/images/desert-sea-hero-branded.jpg",
+          "width": 1024,
+          "height": 1536
+        }
+      ],
+      "alt": "Иллюстративный интерьер Desert & Sea: бирюзовая стойка, дерево и солнечный свет"
+    },
+    "cafe_image": {
+      "src": "assets/images/responsive/desert-sea-cups-branded-480.png",
+      "width": 1536,
+      "height": 1024,
+      "variants": [
+        {
+          "src": "assets/images/responsive/desert-sea-cups-branded-320.png",
+          "width": 320,
+          "height": 213
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-cups-branded-480.png",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-cups-branded-640.png",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-cups-branded-960.png",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-cups-branded-1280.png",
+          "width": 1280,
+          "height": 853
+        },
+        {
+          "src": "assets/images/desert-sea-cups-branded.png",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "alt": "Бирюзовая фарфоровая чашка и бумажный стакан Desert & Sea — иллюстрация двух форматов кофе"
+    },
+    "homeware_image": {
+      "src": "assets/images/responsive/desert-sea-merch-branded-480.jpg",
+      "width": 1536,
+      "height": 1024,
+      "variants": [
+        {
+          "src": "assets/images/responsive/desert-sea-merch-branded-320.jpg",
+          "width": 320,
+          "height": 213
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-merch-branded-480.jpg",
+          "width": 480,
+          "height": 320
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-merch-branded-640.jpg",
+          "width": 640,
+          "height": 427
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-merch-branded-960.jpg",
+          "width": 960,
+          "height": 640
+        },
+        {
+          "src": "assets/images/responsive/desert-sea-merch-branded-1280.jpg",
+          "width": 1280,
+          "height": 853
+        },
+        {
+          "src": "assets/images/desert-sea-merch-branded.jpg",
+          "width": 1536,
+          "height": 1024
+        }
+      ],
+      "alt": "Дизайн-концепт мерча Desert & Sea с фирменным логотипом: термос, чашка, футболка и фартук"
+    },
+    "map_image": {
+      "src": "assets/images/responsive/illustrated-map-v3-480.jpg",
+      "width": 1448,
+      "height": 1086,
+      "variants": [
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-320.jpg",
+          "width": 320,
+          "height": 240
+        },
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-480.jpg",
+          "width": 480,
+          "height": 360
+        },
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-640.jpg",
+          "width": 640,
+          "height": 480
+        },
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-960.jpg",
+          "width": 960,
+          "height": 720
+        },
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-1280.jpg",
+          "width": 1280,
+          "height": 960
+        },
+        {
+          "src": "assets/images/responsive/illustrated-map-v3-1448.jpg",
+          "width": 1448,
+          "height": 1086
+        }
+      ],
+      "alt": "Рисованная схема: DESERT & SEA на улице Анафа, 1, в центре «Мор». Вход со стороны задней парковки. Для точного маршрута откройте Google Maps."
+    },
+    "phone": "077-206-2605",
+    "email": "dns.eilat@gmail.com",
+    "address": "Анафа, 1, центр «Мор», Эйлат",
+    "address_note": "На задней парковке, рядом со входом в «Бейт Тамар».",
+    "maps_url": "https://maps.app.goo.gl/vPWKdt5sTHWg522H9",
+    "facebook_url": "https://www.facebook.com/DesertAndSeaCoffee",
+    "instagram_url": "https://www.instagram.com/desertandsea_coffee/",
+    "map_caption": "Анафа, 1 · центр «Мор» · задняя парковка рядом с «Бейт Тамар»",
+    "rating": "4,9",
+    "review_count": "162",
+    "rating_date": "2026-11-28",
+    "rating_visible": true,
+    "hero_primary": "Меню кофейни",
+    "hero_secondary": "Выбрать зёрна",
+    "beans_cta": "Спросить о наличии",
+    "homeware_cta": "Уточнить ассортимент",
+    "homeware_caption": "DESERT & SEA · Посуда и мерч",
+    "footer_text": "Кофейня и кофе для дома · Эйлат",
+    "hero_emphasis": "и для дома",
+    "cafe_emphasis": "приготовить?",
+    "beans_emphasis": "Заварите по-своему.",
+    "homeware_emphasis": "в деталях",
+    "contacts_emphasis": "на кофе"
+  },
+  "categories": [
+    {
+      "id": 1,
+      "name": "Для кофеманов",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "id": 2,
+      "name": "Холодные напитки",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "id": 3,
+      "name": "Не только кофе",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    }
+  ],
+  "menu": [
+    {
+      "category_id": 1,
+      "name": "Эспрессо / Лунго",
+      "description": "",
+      "price": "10",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Двойной эспрессо / Лунго",
+      "description": "",
+      "price": "12",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Макиато",
+      "description": "Стандарт / большой. Эспрессо с «пятном» взбитого молока.",
+      "price": "11",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Двойной макиато",
+      "description": "Стандарт / большой. Двойной эспрессо с «пятном» взбитого молока.",
+      "price": "13",
+      "position": 3,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Ристретто",
+      "description": "Половина порции эспрессо.",
+      "price": "10",
+      "position": 4,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Двойной ристретто",
+      "description": "Половина порции двойного эспрессо.",
+      "price": "12",
+      "position": 5,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Капучино / Латте",
+      "description": "Маленький / большой. Эспрессо со взбитым молоком.",
+      "price": "14 / 16",
+      "position": 6,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Мини-капучино",
+      "description": "Капучино / латте в стакане для эспрессо.",
+      "price": "12",
+      "position": 7,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Кортадо",
+      "description": "Эспрессо со взбитым молоком в стакане 120 мл.",
+      "price": "13",
+      "position": 8,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Американо",
+      "description": "Маленький / большой. Эспрессо с горячей водой.",
+      "price": "12 / 14",
+      "position": 9,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Чёрный кофе по-турецки",
+      "description": "Молотый кофе с горячей водой.",
+      "price": "10",
+      "position": 10,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Мокко",
+      "description": "Эспрессо с шоколадом и взбитым молоком.",
+      "price": "17",
+      "position": 11,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Аффогато",
+      "description": "Эспрессо с мороженым.",
+      "price": "16",
+      "position": 12,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 1,
+      "name": "Дрип-кофе",
+      "description": "Маленький / большой.",
+      "price": "14 / 16",
+      "position": 13,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный американо",
+      "description": "Эспрессо с водой и льдом.",
+      "price": "14",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный кофе",
+      "description": "Эспрессо с молоком и льдом.",
+      "price": "16",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Колд брю",
+      "description": "",
+      "price": "15",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный мокко",
+      "description": "Эспрессо с растопленным шоколадом, молоком и льдом.",
+      "price": "17",
+      "position": 3,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Эспрессо-тоник",
+      "description": "Эспрессо с тоником и льдом.",
+      "price": "20",
+      "position": 4,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Имбирный эспрессо",
+      "description": "Эспрессо с тоником «имбирный эль» и льдом.",
+      "price": "20",
+      "position": 5,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный чай",
+      "description": "",
+      "price": "14",
+      "position": 6,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный шоколад",
+      "description": "Растопленный шоколад, молоко и лёд.",
+      "price": "16",
+      "position": 7,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Холодный чай матча латте",
+      "description": "",
+      "price": "20",
+      "position": 8,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Свежий лимонад",
+      "description": "Негазированный / газированный. Свежевыжатый лимонный сок, сахар, вода.",
+      "price": "16",
+      "position": 9,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 2,
+      "name": "Фруктовый смузи",
+      "description": "",
+      "price": "20",
+      "position": 10,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Горячий шоколад",
+      "description": "Маленький / большой. Шоколад со взбитым молоком.",
+      "price": "14 / 16",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Чай",
+      "description": "",
+      "price": "12",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Чай матча латте",
+      "description": "Маленький / большой.",
+      "price": "18 / 20",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Альтернативное молоко",
+      "description": "Соя / миндаль / овсяное.",
+      "price": "+1",
+      "position": 3,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Мороженое",
+      "description": "",
+      "price": "5",
+      "position": 4,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category_id": 3,
+      "name": "Сироп",
+      "description": "",
+      "price": "Бесплатно",
+      "position": 5,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    }
+  ],
+  "products": [
+    {
+      "category": "beans",
+      "name": "Смесь дома",
+      "subtitle": "Три смеси на выбор",
+      "description": "Начните знакомство с фирменной смесью. Вкус и подходящий помол уточните у бариста.",
+      "price": 3800,
+      "unit": "250 г · пример фасовки",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/coffee-beans-480.jpg\",\"width\":1254,\"height\":1254,\"variants\":[{\"src\":\"assets/images/responsive/coffee-beans-320.jpg\",\"width\":320,\"height\":320},{\"src\":\"assets/images/responsive/coffee-beans-480.jpg\",\"width\":480,\"height\":480},{\"src\":\"assets/images/responsive/coffee-beans-640.jpg\",\"width\":640,\"height\":640},{\"src\":\"assets/images/responsive/coffee-beans-960.jpg\",\"width\":960,\"height\":960},{\"src\":\"assets/images/responsive/coffee-beans-1254.jpg\",\"width\":1254,\"height\":1254}],\"alt\":\"Иллюстративное фото обжаренных кофейных зёрен\"}",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{\"250\":3800,\"500\":7600,\"1000\":15200}"
+    },
+    {
+      "category": "beans",
+      "name": "Крепкая смесь",
+      "subtitle": "Для любителей крепкого",
+      "description": "Ещё один вариант из ассортимента кофейни. Бариста поможет сравнить его со смесью дома.",
+      "price": 4200,
+      "unit": "250 г · пример фасовки",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/coffee-beans-bowl-480.jpg\",\"width\":1254,\"height\":1254,\"variants\":[{\"src\":\"assets/images/responsive/coffee-beans-bowl-320.jpg\",\"width\":320,\"height\":320},{\"src\":\"assets/images/responsive/coffee-beans-bowl-480.jpg\",\"width\":480,\"height\":480},{\"src\":\"assets/images/responsive/coffee-beans-bowl-640.jpg\",\"width\":640,\"height\":640},{\"src\":\"assets/images/responsive/coffee-beans-bowl-960.jpg\",\"width\":960,\"height\":960},{\"src\":\"assets/images/responsive/coffee-beans-bowl-1254.jpg\",\"width\":1254,\"height\":1254}],\"alt\":\"Иллюстративное фото зёрен в бирюзовой чаше\"}",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{\"250\":4200,\"500\":8400,\"1000\":16800}"
+    },
+    {
+      "category": "beans",
+      "name": "Фруктовая смесь",
+      "subtitle": "Другой характер чашки",
+      "description": "Попробуйте другой вкусовой профиль. Текущий состав и наличие уточняйте перед покупкой.",
+      "price": 4400,
+      "unit": "250 г · пример фасовки",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/coffee-beans-cup-480.jpg\",\"width\":1254,\"height\":1254,\"variants\":[{\"src\":\"assets/images/responsive/coffee-beans-cup-320.jpg\",\"width\":320,\"height\":320},{\"src\":\"assets/images/responsive/coffee-beans-cup-480.jpg\",\"width\":480,\"height\":480},{\"src\":\"assets/images/responsive/coffee-beans-cup-640.jpg\",\"width\":640,\"height\":640},{\"src\":\"assets/images/responsive/coffee-beans-cup-960.jpg\",\"width\":960,\"height\":960},{\"src\":\"assets/images/responsive/coffee-beans-cup-1254.jpg\",\"width\":1254,\"height\":1254}],\"alt\":\"Иллюстративное фото зёрен рядом с чашкой и деревянной ложкой\"}",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{\"250\":4400,\"500\":8800,\"1000\":17600}"
+    },
+    {
+      "category": "homeware",
+      "name": "Чашка DESERT & SEA",
+      "subtitle": "Демонстрационная карточка",
+      "description": "Пример товара. Ассортимент и характеристики уточняются.",
+      "price": 4500,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":1536,\"height\":1024,\"variants\":[{\"src\":\"assets/images/responsive/desert-sea-merch-branded-320.jpg\",\"width\":320,\"height\":213},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":480,\"height\":320},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-640.jpg\",\"width\":640,\"height\":427},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-960.jpg\",\"width\":960,\"height\":640},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-1280.jpg\",\"width\":1280,\"height\":853},{\"src\":\"assets/images/desert-sea-merch-branded.jpg\",\"width\":1536,\"height\":1024}],\"alt\":\"Иллюстративная подборка мерча; не фотография отдельного товара\"}",
+      "position": 0,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{}"
+    },
+    {
+      "category": "homeware",
+      "name": "Термос DESERT & SEA",
+      "subtitle": "Демонстрационная карточка",
+      "description": "Пример товара. Ассортимент и характеристики уточняются.",
+      "price": 8900,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":1536,\"height\":1024,\"variants\":[{\"src\":\"assets/images/responsive/desert-sea-merch-branded-320.jpg\",\"width\":320,\"height\":213},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":480,\"height\":320},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-640.jpg\",\"width\":640,\"height\":427},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-960.jpg\",\"width\":960,\"height\":640},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-1280.jpg\",\"width\":1280,\"height\":853},{\"src\":\"assets/images/desert-sea-merch-branded.jpg\",\"width\":1536,\"height\":1024}],\"alt\":\"Иллюстративная подборка мерча; не фотография отдельного товара\"}",
+      "position": 1,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{}"
+    },
+    {
+      "category": "homeware",
+      "name": "Футболка DESERT & SEA",
+      "subtitle": "Демонстрационная карточка",
+      "description": "Пример товара. Ассортимент и характеристики уточняются.",
+      "price": 7900,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":1536,\"height\":1024,\"variants\":[{\"src\":\"assets/images/responsive/desert-sea-merch-branded-320.jpg\",\"width\":320,\"height\":213},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":480,\"height\":320},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-640.jpg\",\"width\":640,\"height\":427},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-960.jpg\",\"width\":960,\"height\":640},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-1280.jpg\",\"width\":1280,\"height\":853},{\"src\":\"assets/images/desert-sea-merch-branded.jpg\",\"width\":1536,\"height\":1024}],\"alt\":\"Иллюстративная подборка мерча; не фотография отдельного товара\"}",
+      "position": 2,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{}"
+    },
+    {
+      "category": "homeware",
+      "name": "Фартук DESERT & SEA",
+      "subtitle": "Демонстрационная карточка",
+      "description": "Пример товара. Ассортимент и характеристики уточняются.",
+      "price": 9900,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":1536,\"height\":1024,\"variants\":[{\"src\":\"assets/images/responsive/desert-sea-merch-branded-320.jpg\",\"width\":320,\"height\":213},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-480.jpg\",\"width\":480,\"height\":320},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-640.jpg\",\"width\":640,\"height\":427},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-960.jpg\",\"width\":960,\"height\":640},{\"src\":\"assets/images/responsive/desert-sea-merch-branded-1280.jpg\",\"width\":1280,\"height\":853},{\"src\":\"assets/images/desert-sea-merch-branded.jpg\",\"width\":1536,\"height\":1024}],\"alt\":\"Иллюстративная подборка мерча; не фотография отдельного товара\"}",
+      "position": 3,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1,
+      "packages": "{}"
+    },
+    {
+      "category": "homeware",
+      "name": "Гейзерная кофеварка",
+      "subtitle": "Ручное приготовление",
+      "description": "Для приготовления кофе на плите. Модель и объём уточняйте у бариста.",
+      "price": 6500,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/catalog-moka.svg\",\"width\":640,\"height\":640,\"variants\":[],\"alt\":\"Иллюстрация: гейзерная кофеварка\"}",
+      "packages": "{}",
+      "position": 7,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    },
+    {
+      "category": "homeware",
+      "name": "Френч-пресс",
+      "subtitle": "Ручное приготовление",
+      "description": "Для ручного приготовления кофе. Модель и объём уточняйте у бариста.",
+      "price": 5500,
+      "unit": "1 шт.",
+      "available": 1,
+      "demo_price": 1,
+      "illustrative": 1,
+      "image": "{\"src\":\"assets/images/catalog-french-press.svg\",\"width\":640,\"height\":640,\"variants\":[],\"alt\":\"Иллюстрация: френч-пресс\"}",
+      "packages": "{}",
+      "position": 8,
+      "visible": 1,
+      "archived": 0,
+      "revision": 1
+    }
+  ]
+}
