@@ -6,7 +6,9 @@ $sections = [
         'opens' => ['label' => 'Открытие', 'type' => 'time'], 'closes' => ['label' => 'Закрытие', 'type' => 'time'],
         'closed' => ['label' => 'Закрыто', 'type' => 'checkbox']]],
     'exceptions' => ['label' => 'Особые даты', 'table' => 'hour_exceptions', 'create' => true, 'archive' => true, 'fields' => [
-        'date' => ['label' => 'Дата', 'type' => 'date', 'required' => true], 'name' => ['label' => 'Пояснение', 'required' => true],
+        'date' => ['label' => 'Начало периода', 'type' => 'date', 'required' => true],
+        'end_date' => ['label' => 'Последний день включительно (для одного дня можно не заполнять)', 'type' => 'date'],
+        'name' => ['label' => 'Сообщение для гостей на первом экране', 'type' => 'textarea', 'required' => true],
         'opens' => ['label' => 'Открытие', 'type' => 'time'], 'closes' => ['label' => 'Закрытие', 'type' => 'time'],
         'closed' => ['label' => 'Закрыто', 'type' => 'checkbox']]],
     'categories' => ['label' => 'Категории меню', 'table' => 'menu_categories', 'create' => true, 'archive' => true, 'fields' => [
@@ -24,7 +26,7 @@ $sections = [
         'price' => ['label' => 'Цена товара, ₪', 'type' => 'money', 'required' => true, 'category' => 'homeware'],
         'packages' => ['label' => 'Фасовки и цены, ₪', 'type' => 'packages', 'category' => 'beans'],
         'unit' => ['label' => 'Единица продажи (например 1 шт.)', 'category' => 'homeware'],
-        'image' => ['label' => 'Изображение', 'type' => 'image', 'required' => true],
+        'image' => ['label' => 'Основное изображение', 'type' => 'image', 'required' => true, 'gallery' => true],
         'available' => ['label' => 'Доступен для добавления в корзину', 'type' => 'checkbox'],
         'demo_price' => ['label' => 'Демонстрационная цена (снимите только после проверки)', 'type' => 'checkbox'],
         'illustrative' => ['label' => 'Иллюстративное изображение', 'type' => 'checkbox'],

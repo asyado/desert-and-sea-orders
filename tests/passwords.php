@@ -25,22 +25,22 @@ function runPasswordCommand(array $command, string $input = ''): array
 }
 [$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/setup.php']);
 checkPasswordCase($code === 0, 'Isolated setup');
-foreach (['123456', 'aaaaaa', 'яяяяяя', '      ', 'А1 !я?', str_repeat('a', 80) . 'tail'] as $password) {
+foreach (['12345678', 'aaaaaaaa', 'яяяяяяяя', '        ', 'А1 !я?Б2', str_repeat('a', 80) . 'tail'] as $password) {
     checkPasswordCase(hasMinimumPasswordLength($password), 'Valid length');
     $hash = createPasswordHash($password);
     checkPasswordCase(password_verify($password, $hash), 'Round trip including arbitrary characters');
 }
-foreach (['', '12345', 'яяяяя'] as $password) checkPasswordCase(!hasMinimumPasswordLength($password), 'Reject fewer than six characters');
+foreach (['', '1234567', 'яяяяяяя'] as $password) checkPasswordCase(!hasMinimumPasswordLength($password), 'Reject fewer than eight characters');
 $long = str_repeat('a', 80);
 checkPasswordCase(!password_verify($long . 'other', createPasswordHash($long . 'tail')), 'No bcrypt-style truncation');
-[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php'], "qa_passwords\n12345\n");
-checkPasswordCase($code === 1, 'CLI rejects five');
-[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php'], "qa_passwords\n123456\n");
-checkPasswordCase($code === 0, 'CLI creates with six digits');
-[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php', '--reset'], "qa_passwords\nяяяяяя\n");
-checkPasswordCase($code === 0, 'CLI resets with six Unicode characters');
-[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php', '--reset'], "qa_passwords\n123456\n");
-checkPasswordCase($code === 0, 'CLI resets with six digits');
+[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php'], "qa_passwords\n1234567\n");
+checkPasswordCase($code === 1, 'CLI rejects seven');
+[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php'], "qa_passwords\n12345678\n");
+checkPasswordCase($code === 0, 'CLI creates with eight digits');
+[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php', '--reset'], "qa_passwords\nяяяяяяяя\n");
+checkPasswordCase($code === 0, 'CLI resets with eight Unicode characters');
+[$code] = runPasswordCommand([PHP_BINARY, ROOT . '/bin/admin-user.php', '--reset'], "qa_passwords\n12345678\n");
+checkPasswordCase($code === 0, 'CLI resets with eight digits');
 
 $server = proc_open([PHP_BINARY, '-S', '127.0.0.1:8098', '-t', ROOT, ROOT . '/bin/dev-router.php'],
     [0 => ['pipe','r'], 1 => ['file', $directory . '/server.log', 'a'], 2 => ['file', $directory . '/server.log', 'a']], $pipes);
@@ -63,19 +63,19 @@ function passwordCsrf(string $body): string
 }
 try {
     for ($i=0; $i<30; $i++) { [$status,$body] = passwordHttp('/admin/'); if ($status) break; usleep(100000); }
-    [$status] = passwordHttp('/admin/?section=login', ['csrf' => passwordCsrf($body), 'username' => 'qa_passwords', 'password' => '123456']);
-    checkPasswordCase($status === 303, 'Web login six digits');
+    [$status] = passwordHttp('/admin/?section=login', ['csrf' => passwordCsrf($body), 'username' => 'qa_passwords', 'password' => '12345678']);
+    checkPasswordCase($status === 303, 'Web login eight digits');
     [, $body] = passwordHttp('/admin/?section=password');
     $csrf = passwordCsrf($body);
-    checkPasswordCase(str_contains($body, 'минимум 6 символов'), 'Form label');
-    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'123456','new_password'=>'12345','repeat_password'=>'12345']);
-    checkPasswordCase($status === 422, 'Web rejects five');
-    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'123456','new_password'=>'яяяяяя','repeat_password'=>'яяяяяя']);
-    checkPasswordCase($status === 303, 'Web changes to six Unicode characters');
+    checkPasswordCase(str_contains($body, 'минимум 8 символов'), 'Form label');
+    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'12345678','new_password'=>'1234567','repeat_password'=>'1234567']);
+    checkPasswordCase($status === 422, 'Web rejects seven');
+    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'12345678','new_password'=>'яяяяяяяя','repeat_password'=>'яяяяяяяя']);
+    checkPasswordCase($status === 303, 'Web changes to eight Unicode characters');
     [, $body] = passwordHttp('/admin/?section=password');
     $csrf = passwordCsrf($body);
     $password = str_repeat('9', 90);
-    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'яяяяяя','new_password'=>$password,'repeat_password'=>$password]);
+    [$status] = passwordHttp('/admin/?section=password', ['csrf'=>$csrf,'current_password'=>'яяяяяяяя','new_password'=>$password,'repeat_password'=>$password]);
     checkPasswordCase($status === 303, 'Web changes to more than 72 bytes');
     [, $body] = passwordHttp('/admin/?section=password');
     passwordHttp('/admin/?section=logout', ['csrf'=>passwordCsrf($body)]);

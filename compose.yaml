@@ -1,0 +1,74 @@
+name: desert-sea-standalone
+
+x-app: &app
+  build:
+    context: .
+  image: desert-sea-standalone-php:local
+  working_dir: /var/www/html
+  environment:
+    DS_ENV: local
+    DS_STORAGE_DIR: /var/lib/desert-sea
+  volumes:
+    - .:/var/www/html
+    - orders-data:/var/lib/desert-sea
+    - uploads-data:/var/www/html/uploads
+
+services:
+  init:
+    <<: *app
+    restart: "no"
+    entrypoint: ["/bin/sh", "/var/www/html/docker/init.sh"]
+
+  webserver:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DS_HTTP_PORT:-8081}:80"
+    volumes:
+      - .:/var/www/html
+      - orders-data:/var/lib/desert-sea
+      - uploads-data:/var/www/html/uploads
+      - ./uploads/.htaccess:/var/www/html/uploads/.htaccess:ro
+      - ./docker/php.ini:/usr/local/etc/php/conf.d/project.ini:ro
+      - ./docker/apache.conf:/etc/apache2/sites-enabled/000-default.conf:ro
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1/') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      start_period: 10s
+      retries: 6
+
+  mailpit:
+    image: axllent/mailpit:v1.30.0
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DS_MAILPIT_PORT:-8026}:8025"
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_AGE: 7d
+      MP_IGNORE_DUPLICATE_IDS: "true"
+    volumes:
+      - mailpit-data:/data
+
+  order-worker:
+    <<: *app
+    restart: unless-stopped
+    user: www-data
+    command: ["php", "bin/run-order-worker.php"]
+    volumes:
+      - .:/var/www/html:ro
+      - orders-data:/var/lib/desert-sea
+      - uploads-data:/var/www/html/uploads:ro
+    depends_on:
+      webserver:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+
+volumes:
+  orders-data:
+  uploads-data:
+  mailpit-data:

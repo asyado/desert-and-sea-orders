@@ -14,6 +14,7 @@ foreach ($iterator as $file) {
     if (!is_dir(dirname($destination))) mkdir(dirname($destination),0755,true);
     copy($file->getPathname(),$destination);
 }
+file_put_contents($target . '/.htaccess', "\nSetEnv DS_STORAGE_DIR " . $target . "/storage\n", FILE_APPEND);
 putenv('DS_STORAGE_DIR=' . $target . '/storage');
 exec(escapeshellarg(PHP_BINARY).' '.escapeshellarg($target.'/bin/setup.php'), $output, $code);
 if ($code) throw new RuntimeException('Preview setup failed');

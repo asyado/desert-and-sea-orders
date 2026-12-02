@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-12-01T14:52:37.697Z",
+  "site": "http://localhost:8080/",
+  "marker": "ce39c07d",
+  "orders": [
+    {
+      "number": "DS-261201-A7A6EC86",
+      "id": 9,
+      "fulfillment": "delivery",
+      "paymentMethod": "card",
+      "paymentLabel": "Карта",
+      "subtotal": 15500,
+      "deliveryFee": 1500,
+      "total": 17000,
+      "email": "cycle-ce39c07d-delivery@example.test",
+      "status": "delivered",
+      "paid": true,
+      "path": [
+        "new",
+        "contacted",
+        "confirmed",
+        "preparing",
+        "ready",
+        "shipped",
+        "delivered"
+      ],
+      "mail": {
+        "id": "4cmVRXfLZxHDUWMcUfJdoy",
+        "subject": "Заявка DS-261201-A7A6EC86 получена",
+        "matches": 1,
+        "recipientVerified": true,
+        "bodyVerified": true
+      }
+    },
+    {
+      "number": "DS-261201-D35395E3",
+      "id": 10,
+      "fulfillment": "pickup",
+      "paymentMethod": "cash",
+      "paymentLabel": "Наличные",
+      "subtotal": 15500,
+      "deliveryFee": 0,
+      "total": 15500,
+      "email": "cycle-ce39c07d-pickup@example.test",
+      "status": "delivered",
+      "paid": true,
+      "path": [
+        "new",
+        "contacted",
+        "confirmed",
+        "preparing",
+        "ready",
+        "delivered"
+      ],
+      "mail": {
+        "id": "0ey3giAW6BAIRIMGYSEMT8",
+        "subject": "Заявка DS-261201-D35395E3 получена",
+        "matches": 1,
+        "recipientVerified": true,
+        "bodyVerified": true
+      }
+    }
+  ],
+  "consoleErrors": [],
+  "variantLabelsVerified": true,
+  "database": {
+    "integrity": "ok",
+    "verified": [
+      {
+        "number": "DS-261201-A7A6EC86",
+        "fulfillment": "delivery",
+        "status": "delivered",
+        "revision": 9,
+        "historyVerified": true,
+        "snapshotVerified": true,
+        "mailState": "sent",
+        "attempts": 1
+      },
+      {
+        "number": "DS-261201-D35395E3",
+        "fulfillment": "pickup",
+        "status": "delivered",
+        "revision": 8,
+        "historyVerified": true,
+        "snapshotVerified": true,
+        "mailState": "sent",
+        "attempts": 1
+      }
+    ],
+    "temporarySessionRemoved": true
+  },
+  "authentication": "Temporary local session for the existing administrator; password unchanged; session revoked after test"
+}

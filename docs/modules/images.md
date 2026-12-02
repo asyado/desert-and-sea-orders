@@ -87,3 +87,5 @@ tests/retina-images.browser.js открывает свежие контекст�
 30.11.2026: assets/images/catalog-moka.svg и catalog-french-press.svg — нативные
 векторные иллюстрации новых демонстрационных карточек. renderImage отправляет их в vector-image.tpl,
 с width/height/alt и без srcset. После загрузки реального фото применяется стандартный WebP-пайплайн.
+
+Карточки посуды и вложенные gallery-варианты: [product-gallery.md](product-gallery.md). Оригиналы PNG сохраняются, публичная витрина использует WebP 320–1254 px без апскейла.

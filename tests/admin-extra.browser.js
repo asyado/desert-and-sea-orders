@@ -40,13 +40,13 @@ async page => {
  await publicTab.evaluate(()=>localStorage.clear()); await publicTab.reload();
  await publicTab.waitForFunction(()=>document.querySelector('[data-cart-status]').textContent.includes('Цены актуальны'));
  await publicTab.locator('[data-add-product="1"]').click();
- await page.goto(origin+'/admin/?section=products&action=edit&id=1');
+ await page.goto(origin+'/admin/?section=bean_products&action=edit&id=1');
  await page.locator('#field-available').uncheck();
  await page.getByRole('button',{name:'Сохранить',exact:true}).click();
  await publicTab.locator('[data-cart-open]').click();
  await publicTab.waitForFunction(()=>document.querySelector('[data-cart-count]').textContent === '0');
  await publicTab.locator('[data-cart-close]').click();
- await page.goto(origin+'/admin/?section=products&action=edit&id=1');
+ await page.goto(origin+'/admin/?section=bean_products&action=edit&id=1');
  await page.locator('#field-available').check();
  await page.getByRole('button',{name:'Сохранить',exact:true}).click();
  await publicTab.reload();

@@ -29,7 +29,7 @@
    uploads запрещает исполняемые форматы. Админка получает noindex/no-store и CSP;
    HTTPS включает Secure cookie. На nginx эквивалентные правила обязательны отдельно.
 8. llms.txt описывает доступные разделы и ссылается на актуальную страницу без дублирования изменяемых цен/контактов.
-   Никаких выдуманных production-доменов. Самовывоз/оформление заказов пока не реализованы.
+   Никаких выдуманных production-доменов. Оформление доступно только для подтверждённого каталога; условия по /order-terms.
 
 ## Проверка выпуска
 
@@ -94,3 +94,11 @@ llms-full.txt для этого небольшого лендинга не ну�
 30.11.2026: выпуск включает CLI bin/migrate-catalog.php и повторяемую миграцию фасовок.
 На существующей установке после резервирования и выкладки запустить этот CLI перед редактированием каталога.
 Проверки новой витрины: tests/catalog.php и node bin/test-catalog.cjs (изолированная копия dist).
+
+01.12.2026: dist включает bin/migrate-hours.php. На ранее установленной БД после резервной копии выполнить его перед использованием диапазонов дат. Сортировка не требует изменения схемы; она использует position/revision.
+
+01.12.2026: выпуск включает customer-orders SQL/модели/шаблоны и CLI migrate-customer-orders.php, send-order-mail.php, anonymize-customer-orders.php, run-order-worker.php. SMTP требует cURL и sodium. Реальная БД, order-smtp.secret, order-secret.key и Docker volumes в dist не включаются. Перед запуском — миграция, внешний DS_STORAGE_DIR и worker/cron; перед восстановлением трафика — обезличивание. На локальном Docker используется docker-compose.orders.yml (не production-конфигурация).
+
+02.12.2026: отдельная сборка assets/css/order-email.css → assets/build/order-email.css для HTML-писем. compileOrderEmailCss разрешает только --order-email-* из светлого :root vars.css в литералы: почтовым клиентам не требуются CSS custom properties. Артефакт включается в dist и читается renderer письма; руками не редактируется. Прочие CSS/JS entry не меняют поведение.
+
+02.12.2026: для клонированного репозитория доступен самостоятельный compose.yaml; сборка: docker compose exec webserver php bin/build-assets.php. Старые команды docker exec desert-sea-web относятся к прежнему окружению владельца. Dockerfile и docker/ предназначены для локального запуска и не включаются в PHP dist. Подробнее: [local-docker.md](local-docker.md).

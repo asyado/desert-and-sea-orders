@@ -10,7 +10,7 @@ async page => {
  await page.locator('#field-username').fill(credentials.username);
  await page.locator('#field-password').fill(credentials.password);
  await page.getByRole('button',{name:'Войти',exact:true}).click();
- for(const path of ['/admin/?section=contacts','/admin/?section=products','/admin/?section=menu&action=edit','/']) {
+ for(const path of ['/admin/?section=contacts','/admin/?section=bean_products','/admin/?section=menu&action=edit','/']) {
   await page.goto(origin+path);
   for(const width of [320,1440]) {
    await page.setViewportSize({width,height:960});

@@ -32,7 +32,7 @@ function getOpeningHours(): array
 
 function getUpcomingExceptions(): array
 {
-    $query = getDatabase()->prepare('SELECT * FROM hour_exceptions WHERE archived = 0 AND date >= ? ORDER BY date');
+    $query = getDatabase()->prepare("SELECT * FROM hour_exceptions WHERE archived = 0 AND COALESCE(NULLIF(end_date, ''), date) >= ? ORDER BY date, id");
     $query->execute([date('Y-m-d')]);
     return $query->fetchAll();
 }

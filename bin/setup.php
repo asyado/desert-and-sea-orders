@@ -25,7 +25,10 @@ try {
     $statement = $database->prepare('INSERT INTO opening_hours(weekday,name,opens,closes,closed) VALUES(?,?,?,?,?)');
     foreach (['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'] as $day => $name) $statement->execute([$day, $name, '08:00', $day === 5 ? '15:00' : '20:00', $day === 6 ? 1 : 0]);
     $database->prepare('INSERT INTO schema_migrations(name, applied_at) VALUES(?,?)')->execute(['20261130-catalog-packages', date(DATE_ATOM)]);
+    $database->prepare('INSERT INTO schema_migrations(name, applied_at) VALUES(?,?)')->execute(['20261201-exception-ranges', date(DATE_ATOM)]);
     $database->commit();
+    require ROOT . '/app/models/customer-orders-migration.php';
+    migrateCustomerOrders($database);
     chmod($path, 0600);
     echo "Database created. Next: php bin/admin-user.php\n";
 } catch (Throwable $error) {

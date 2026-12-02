@@ -1,9 +1,9 @@
 DirectoryIndex index.php
 Options -Indexes
 RewriteEngine On
-RewriteRule ^(?:app|config|templates|storage|docs|tests|bin|html-landing-starter|\.backups|\.agents|\.codex)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:app|config|templates|storage|docs|tests|bin|docker|html-landing-starter|\.backups|\.agents|\.codex)(?:/|$) - [F,L,NC]
 RewriteRule (^|/)\. - [F,L]
-RewriteRule ^(?:info\.php|.*\.(?:zip|sqlite|sqlite3|db|sql|log|md|bak))$ - [F,L,NC]
+RewriteRule ^(?:info\.php|Dockerfile|compose\.ya?ml|docker-compose[^/]*\.ya?ml|.*\.(?:zip|sqlite|sqlite3|db|sql|log|md|bak))$ - [F,L,NC]
 RewriteRule ^index\.html$ ./ [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d

@@ -73,7 +73,7 @@ async page => {
  await page.getByRole('row').filter({hasText:'QA temporary drink'}).getByRole('link',{name:'Восстановить',exact:true}).click();
  await page.getByRole('button',{name:'Восстановить',exact:true}).click();
  report.push('menu: create, pagination, edit, revision conflict, archive, restore');
- await page.goto(origin + '/admin/?section=products&action=edit');
+ await page.goto(origin + '/admin/?section=homeware_products&action=edit');
  await page.locator('#field-name').fill('QA temporary product');
  await page.locator('#field-category').selectOption('homeware');
  await page.locator('#field-price').fill('-3');
@@ -84,7 +84,7 @@ async page => {
  await page.locator('#field-image').setInputFiles('tests/.runtime/upload.png');
  await page.locator('#field-image-alt').fill('QA image');
  await page.getByRole('button',{name:'Сохранить',exact:true}).click();
- await page.waitForURL('**section=products');
+ await page.waitForURL('**section=homeware_products');
  assert(await page.getByRole('row').filter({hasText:'QA temporary product'}).count() === 1, 'Product and upload saved');
  await page.getByRole('row').filter({hasText:'QA temporary product'}).getByRole('link',{name:'Редактировать'}).click();
  assert((await page.locator('.admin-field__image').getAttribute('src')).endsWith('.webp'), 'WebP upload');
@@ -93,7 +93,7 @@ async page => {
  assert(await page.locator('#field-image').getAttribute('aria-invalid') === 'true', 'SVG rejected');
  report.push('products: validation, create, WebP upload, SVG rejection');
  for (const width of [320,390,1440]) {
-  await page.goto(origin + '/admin/?section=products');
+  await page.goto(origin + '/admin/?section=homeware_products');
   await page.setViewportSize({width,height:900});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth + 1), 'Admin overflow ' + width);
   await page.screenshot({path:'tests/.runtime/admin-'+width+'.png',fullPage:true});
@@ -104,9 +104,9 @@ async page => {
   assert(await page.locator('.site-header__inner > .button').isVisible(),'Find us visible');
   await page.screenshot({path:'tests/.runtime/landing-'+width+'.png',fullPage:true});
  }
- await page.goto(origin + '/admin/?section=products');
+ await page.goto(origin + '/admin/?section=homeware_products');
  const optionsPage = await page.context().newPage();
- await optionsPage.goto(origin + '/admin/?section=products&action=edit');
+ await optionsPage.goto(origin + '/admin/?section=homeware_products&action=edit');
  await optionsPage.locator('#field-category').focus(); await optionsPage.keyboard.press('ArrowDown');
  await optionsPage.keyboard.press('Enter'); await optionsPage.close();
  await page.getByRole('button',{name:'Выйти',exact:true}).click();

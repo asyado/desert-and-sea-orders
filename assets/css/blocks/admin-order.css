@@ -1,0 +1,16 @@
+.admin-order .admin-table { min-width: var(--admin-order-table-min-width); }
+.admin-order__feedback { display: flex; align-items: center; flex-wrap: wrap; gap: var(--admin-space); margin-block: var(--admin-space); }
+.admin-order__status { margin: 0; min-width: min(100%, 12rem); color: var(--admin-muted); }
+.admin-order__status.is-error { color: var(--admin-error); }
+.admin-order__controls { display: flex; gap: var(--admin-space-xs); align-items: center; }
+.admin-order__handle { display: inline-flex; align-items: center; justify-content: center; min-width: var(--admin-order-control-size); min-height: var(--admin-order-control-size); padding: 0; border: var(--admin-border) solid var(--admin-line); border-radius: var(--admin-radius); color: var(--admin-color); background: var(--admin-surface); font: inherit; cursor: pointer; }
+.admin-order__handle { touch-action: none; cursor: grab; font-size: var(--admin-order-handle-size); }
+.admin-order__handle:hover { background: var(--admin-hover-bg); border-color: var(--admin-accent); }
+.admin-order__handle:active { background: var(--admin-hover-bg); }
+.admin-order__handle:disabled { opacity: var(--admin-opacity-disabled); cursor: default; }
+.admin-order__category { display: block; margin-top: var(--admin-space-xs); font-size: var(--admin-small); font-weight: 400; color: var(--admin-muted); }
+.admin-order .is-lifted { background: var(--admin-order-placeholder-bg); outline: var(--admin-border) dashed var(--admin-accent); outline-offset: calc(-1 * var(--admin-border)); }
+.admin-order .is-lifted > * { opacity: var(--admin-order-placeholder-opacity); }
+.admin-order.is-dragging, .admin-order.is-dragging * { cursor: grabbing; user-select: none; }
+.admin-order__ghost { position: fixed; top: 0; left: 0; margin: 0; z-index: var(--admin-order-z); pointer-events: none; table-layout: fixed; background: var(--admin-surface); color: var(--admin-color); box-shadow: var(--admin-order-shadow); border: var(--admin-border) solid var(--admin-accent); font-family: var(--admin-font); will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .admin-order__ghost { will-change: auto; } }

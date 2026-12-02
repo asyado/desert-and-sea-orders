@@ -24,3 +24,14 @@ function getProductOffers(array $product): array
     foreach (getProductPackages($product) as $weight => $price) $offers[] = ['weight' => $weight, 'label' => getPackageLabel($weight), 'price' => $price];
     return $offers;
 }
+
+function canOrderDemoProducts(): bool
+{
+    return getenv('DS_ENV') === 'local';
+}
+
+function getProductVariantLabel(string $category, string $unit, string $grind): string
+{
+    $grinds = ['beans' => 'В зёрнах', 'espresso' => 'Для эспрессо', 'filter' => 'Для фильтра', 'moka' => 'Для гейзерной кофеварки'];
+    return implode(' · ', array_filter([$unit, $category === 'beans' ? ($grinds[$grind] ?? '') : '']));
+}

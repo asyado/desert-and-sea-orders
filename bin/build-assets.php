@@ -46,6 +46,17 @@ function compileCss(string $path, array $stack = []): string
     return $css;
 }
 
+function compileOrderEmailCss(string $entry): string
+{
+    global $root;
+    preg_match_all('/--(order-email-[a-z-]+)\s*:\s*([^;{}]+);/',readSource($root.'/assets/css/base/vars.css'),$matches,PREG_SET_ORDER);
+    $tokens=[]; foreach($matches as $match) if(!isset($tokens[$match[1]])) $tokens[$match[1]]=trim($match[2]);
+    return rtrim(preg_replace_callback('/var\(--(order-email-[a-z-]+)\)/',function($match) use($tokens) {
+        if(!isset($tokens[$match[1]])) throw new RuntimeException('Unknown email token: '.$match[1]);
+        return $tokens[$match[1]];
+    },compileCss($entry))) . "\n";
+}
+
 function compileJs(string $path, array &$modules, array $stack = []): string
 {
     if (isset($modules[$path])) return $modules[$path]['id'];
@@ -140,7 +151,7 @@ try {
     compileJs($root . '/assets/js/admin.js', $modules);
     $adminJs = implode("\n", array_column($modules, 'code'));
     $files = ['assets/build/main.css' => $css, 'assets/build/main.js' => $js,
-        'assets/build/admin.css' => $adminCss, 'assets/build/admin.js' => $adminJs];
+        'assets/build/admin.css' => $adminCss, 'assets/build/admin.js' => $adminJs, 'assets/build/order-email.css'=>compileOrderEmailCss($root.'/assets/css/order-email.css')];
     foreach (['index.php', '.htaccess', 'manifest.webmanifest', 'llms.txt', 'storage/.htaccess', 'uploads/.htaccess'] as $name) $files[$name] = readSource($root . '/' . $name);
     foreach (['app', 'config', 'templates'] as $folder) {
         $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root . '/' . $folder, FilesystemIterator::SKIP_DOTS));
@@ -151,7 +162,7 @@ try {
             $files[$name] = readSource($item->getPathname());
         }
     }
-    foreach (['bin/setup.php', 'bin/admin-user.php', 'bin/backup.php', 'bin/migrate-catalog.php', 'ADMIN-README.md'] as $name) $files[$name] = readSource($root . '/' . $name);
+    foreach (['bin/setup.php', 'bin/admin-user.php', 'bin/backup.php', 'bin/migrate-catalog.php', 'bin/migrate-hours.php', 'bin/update-public-copy.php', 'bin/migrate-customer-orders.php', 'bin/send-order-mail.php', 'bin/anonymize-customer-orders.php', 'bin/run-order-worker.php', 'ADMIN-README.md'] as $name) $files[$name] = readSource($root . '/' . $name);
     $urls = [];
     foreach ($files as $name => $contents) {
         if (!str_ends_with($name, '.tpl')) continue;
@@ -195,7 +206,7 @@ try {
         foreach ($iterator as $item) { if ($item->isDir()) rmdir($item->getPathname()); else unlink($item->getPathname()); }
     }
     foreach ($files as $name => $data) writeOutput($dist . '/' . $name, $data);
-    foreach (['main.css' => $css, 'main.js' => $js, 'admin.css' => $adminCss, 'admin.js' => $adminJs] as $name => $data) writeOutput($root . '/assets/build/' . $name, $data);
+    foreach (['main.css' => $css, 'main.js' => $js, 'admin.css' => $adminCss, 'admin.js' => $adminJs, 'order-email.css'=>$files['assets/build/order-email.css']] as $name => $data) writeOutput($root . '/assets/build/' . $name, $data);
     echo 'Built PHP dist: ' . count($files) . " files\n";
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");

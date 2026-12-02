@@ -1,0 +1,4 @@
+.schedule-notice { padding: var(--schedule-notice-space); margin-bottom: var(--schedule-notice-gap); background: var(--schedule-notice-bg); border-left: var(--schedule-notice-line) solid var(--schedule-notice-border); border-radius: var(--schedule-notice-radius); color: var(--schedule-notice-color); overflow-wrap: anywhere; }
+.schedule-notice__item + .schedule-notice__item { margin-top: var(--schedule-notice-space); padding-top: var(--schedule-notice-space); border-top: 1px solid var(--schedule-notice-border); }
+.schedule-notice__dates { margin: 0 0 var(--schedule-notice-small-gap); font-size: var(--schedule-notice-caption-size); font-weight: 700; line-height: 1.6; }
+.schedule-notice__message { margin: 0; font-size: var(--schedule-notice-font-size); line-height: 1.65; }

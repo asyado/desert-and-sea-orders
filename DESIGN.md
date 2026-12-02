@@ -141,3 +141,38 @@ Admin uses the shared field owner with a compact fieldset of three checkbox/pric
 stacked on narrow screens. Native popup ownership and vars.css tokens are unchanged.
 Homeware adds two clearly illustrative line drawings for moka pots and French presses;
 SVGs have intrinsic dimensions and no redundant raster source sets.
+
+
+## Homeware carousel
+
+30.11.2026: homeware product cards form one native horizontal row: three visible cards on desktop,
+two on tablet, and an 86% slot on mobile with a next-card peek. Existing card styling and content
+are preserved. The interface relies on dragging or swiping, with keyboard navigation retained. No autoplay or
+looping. Native overflow works without JS; the scrollbar is visually hidden in this carousel; mouse drag uses Pointer Events.
+vars.css owns --product-carousel-*; swipe never blocks vertical page scrolling.
+
+Уточнение 30.11.2026: по прямому запросу пользователя стрелки и видимый scrollbar карусели посуды удалены. Drag, нативный свайп и доступ с клавиатуры сохранены; исключение для scrollbar ограничено этой каруселью.
+
+
+30.11.2026, compact bean cards: by explicit user request, bean cards omit the repeated standalone
+price/weight and illustrative/demo captions. Weight and price remain together in each package option.
+Two compact native selects share one row, with screen-reader labels, above Add to cart.
+Homeware presentation, admin flags, and cart metadata remain as before.
+
+01.12.2026: по актуальному запросу пользователя карусель посуды показывает край следующей карточки на всех ширинах и две тонкие SVG-стрелки без заливки возле заголовка. Подсказка о листании и демонстрационные подписи в карточках удалены. Изображения сохранены до следующего этапа. Скроллбар по-прежнему скрыт.
+
+01.12.2026: предметные фотографии посуды на тёплом известняке; общий viewer с фоном paper, без декоративных теней. Главные кадры tshirt/apron; дополнительные ракурсы внутри нативного dialog. Фотографии кофеварки и френч-пресса согласованы с cup.png.
+
+## Особые даты и управление порядком · 01.12.2026
+
+Сообщение о временном графике — спокойная светло-бирюзовая плашка перед eyebrow и заголовком hero,
+в обычном потоке и с явным диапазоном дат. Роль — предупредить гостя перед поездкой в кофейню.
+Уведомление не заменяет оффер и действия. Текст сообщения вводит владелец; даты и часы выводятся фактами.
+Админка сохраняет семантическую таблицу. Узкая колонка порядка содержит ручку и кнопки вверх/вниз.
+Поднятая строка следует за указателем, место выделяется, соседи смещаются через Web Animations.
+Тень только у перетаскиваемой копии сообщает её состояние. Reduced motion отключает сдвиги соседей
+и анимацию приземления. Все цвета/отступы новых блоков читаются из канонического vars.css.
+
+01.12.2026, упрощение по запросу пользователя: над чашкой, термосом, футболкой и фартуком выводится редактируемая короткая подпись «Мерч кофейни» существующим eyebrow. Ручное приготовление остаётся у двух кофеварок. Общий пункт «Товары» удалён из админки; у сортировки только ручка, без видимых стрелок. Клавиши вверх/вниз работают на ручке; остальная анимация сохранена.
+
+Визуальный редактор: защищённый лендинг с компактной тёмно-бирюзовой липкой панелью, тонкими рамками текста и отдельным предпросмотром. Сохраняется дизайн лендинга; режим не попадает на публичную страницу. Токены в vars.css.

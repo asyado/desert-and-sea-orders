@@ -1,4 +1,10 @@
 @import url('./base/vars.css');
 @import url('./base/landing.css');
 @import url('./blocks/shop.css');
+@import url('./blocks/checkout.css');
+@import url('./blocks/schedule-notice.css');
+@import url('./blocks/product-carousel.css');
+@import url('./blocks/product-gallery.css');
 @import url('./landing/main.css');
+
+@import url('./blocks/visual-editor.css');

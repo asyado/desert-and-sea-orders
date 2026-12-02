@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-02T10:09:16+00:00",
+  "number": "DS-261202-BD5EB95C",
+  "id": 14,
+  "recipientMatchesRequested": true,
+  "smtpAccepted": true,
+  "mail": [
+    {
+      "kind": "client",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-02 10:07:59",
+      "error_code": null
+    },
+    {
+      "kind": "manager",
+      "state": "sent",
+      "attempts": 1,
+      "sent_at": "2026-12-02 10:08:01",
+      "error_code": null
+    }
+  ],
+  "gmailInbox": {
+    "client": {
+      "matched": 1,
+      "curlError": 0,
+      "tlsVerified": true
+    },
+    "manager": {
+      "matched": 1,
+      "curlError": 0,
+      "tlsVerified": true
+    }
+  },
+  "arrivalVerified": true,
+  "verification": "Exact Message-ID searches in INBOX; no message bodies or unrelated mail fetched",
+  "manualTestDialog": {
+    "liveVerified": true,
+    "defaultRecipientMatchesRequested": true,
+    "noExtraGmailMessageSent": true,
+    "uiReport": "smtp-test-dialog-audit.json",
+    "releaseFiles": 198
+  }
+}

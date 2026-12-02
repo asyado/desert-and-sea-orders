@@ -17,7 +17,7 @@ function getAdminList(string $table, int $page, bool $archived, bool $canArchive
     $total = (int)$query->fetchColumn();
     $pages = max(1, (int)ceil($total / 20));
     $page = min($pages, max(1, $page));
-    $order = match ($table) { 'opening_hours' => 'weekday', 'hour_exceptions' => 'date', default => 'position, id' };
+    $order = match ($table) { 'opening_hours' => 'weekday', 'hour_exceptions' => 'date', 'menu_items' => 'category_id, position, id', 'products' => 'category, position, id', default => 'position, id' };
     $query = getDatabase()->prepare("SELECT * FROM $table$where ORDER BY $order LIMIT :limit OFFSET :offset");
     if ($canArchive) $query->bindValue(':archived', (int)$archived, PDO::PARAM_INT);
     if ($category !== null) $query->bindValue(':category', $category);

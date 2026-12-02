@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-02T10:13:07.235Z",
+  "environment": "Isolated SQLite + local Mailpit, Chromium",
+  "reports": [
+    "PHP lint: 79 files passed",
+    "Stage 1: 33 checks passed\nStages 1+2: 46 checks passed\nStages 1+2+2a: 67 checks passed\nAll server stages: 83 checks passed\nComplete customer-order coverage: 94 checks passed\nLocal/production demo coverage: 111 checks passed\nOrder variant presentation: 116 checks passed\nSimplified order UX: 123 checks passed\nPayment and delivery coverage: 136 checks passed\nDirect kanban moves: 159 checks passed\nMail overview coverage: 161 checks passed\nBranded email coverage: 173 checks passed",
+    "14 PHP integration checks passed",
+    "17 catalog checks passed; isolated database",
+    "19 date/order checks passed; isolated database.",
+    "PASS: six distinct photos, WebP dimensions, gallery preservation/removal/limit.",
+    "customer-orders.browser.js: ### Result\n{\"checkout\":\"DS-261202-230B86EB\",\"mobile\":true,\"admin\":true,\"consoleErrors\":[]}",
+    "order-board-open.browser.js: ### Result\n{\"modal\":true,\"scrollRestored\":true,\"focusRestored\":true,\"keyboardLink\":true,\"phoneAction\":true,\"embeddedEdit\":true,\"unsavedChanges\":true,\"framePolicy\":true,\"widths\":[1440,320],\"consoleErrors\":[]}",
+    "customer-orders-board.browser.js: ### Result\n{\"board\":true,\"directDrag\":true,\"noConfirmation\":true,\"skipAndBackward\":true,\"reopenClosed\":true,\"keyboard\":true,\"conflictRollback\":true,\"offlineRollback\":true,\"guest\":true}",
+    "customer-orders-retry.browser.js: ### Result\n{\"pickup\":true,\"lostResponseIdempotent\":true,\"priceConflict\":true,\"demoBlocked\":true,\"offlineCatalogBlocked\":true}",
+    "customer-orders-a11y.browser.js: ### Result\n{\"axeViolations\":0,\"pages\":[\"/\",\"admin/?section=customer-orders\",\"admin/?section=customer-orders&id=1\",\"admin/?section=customer-orders&view=board\",\"admin/?section=order-mail\",\"order-terms\",\"smtp-test-dialog\",\"kanban-modal\"],\"checkout\":true}",
+    "order-ux.browser.js: ### Result\n{\"floatingCart\":true,\"ctaSpacing\":true,\"deliveryAddress\":true,\"pickupOnlyNamePhone\":true,\"paymentPreference\":true,\"groupedHours\":true,\"successSpacing\":true,\"kanbanDefault\":true,\"headerOrders\":true,\"compactCards\":true,\"confirmWithoutTime\":true,\"mobile\":true}",
+    "order-board-fit.browser.js: ### Result\n{\"widths\":[1024,1280,1366,1440],\"allEightStatusesVisible\":true,\"readyToCourierDrag\":true,\"persisted\":true,\"noConfirmation\":true,\"pickupExplained\":true}",
+    "admin-navigation-mail.browser.js: ### Result\n{\"headerSections\":[\"Заказы покупателей\",\"Контент сайта\",\"Редактировать на странице\",\"Почта SMTP\"],\"widths\":[1366,1280,320],\"activeLinks\":true,\"visualEditor\":true,\"mailOverview\":true,\"secretHidden\":true,\"localSmtpTest\":true}",
+    "mail-design.browser.js: ### Result\n{\"twoColumnSmtp\":true,\"compactSave\":true,\"mobile\":true,\"collapsedHelp\":true,\"externalControlsPersist\":true,\"mailpitHtmlAndText\":true,\"receiptItemsAndTotal\":true,\"noExternalAssets\":true,\"emailAccessibility\":true}"
+  ],
+  "finalFocusedSmtpDialogReport": "smtp-test-dialog-audit.json"
+}

@@ -16,3 +16,15 @@ function groupOpeningHours(array $hours): array
     foreach ($groups as &$group) if ($group['name'] !== $group['last']) $group['name'] .= '–' . $group['last'];
     return $groups;
 }
+
+function prepareExceptionNotices(array $exceptions): array
+{
+    foreach ($exceptions as &$exception) {
+        $start = date('d.m.Y', strtotime($exception['date']));
+        $end = date('d.m.Y', strtotime($exception['end_date'] ?: $exception['date']));
+        $exception['date_label'] = $start === $end ? $start : $start . ' — ' . $end;
+        $exception['schedule_label'] = $exception['closed'] ? 'Кофейня закрыта' : 'Часы работы: ' . $exception['opens'] . '–' . $exception['closes'];
+    }
+    unset($exception);
+    return $exceptions;
+}

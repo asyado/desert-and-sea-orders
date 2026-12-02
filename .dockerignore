@@ -1,0 +1,14 @@
+.git
+.env
+.env.*
+storage
+uploads
+dist
+.backups
+.playwright-cli
+tests/.runtime
+qa-*
+node_modules
+*.zip
+**/.DS_Store
+config/local.php

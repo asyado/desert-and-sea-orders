@@ -2,6 +2,11 @@ import { notify } from './notify.js';
 export function initCart() {
  const dialog = document.querySelector('[data-cart]');
  if (!dialog) return;
+ const launcher = document.querySelector('[data-cart-launcher] [data-cart-open]');
+ const header = document.querySelector('[data-cart-header]');
+ let headerVisible = true;
+ function updateFloatingCart() { if (launcher) launcher.classList.toggle('is-floating', !headerVisible && items.length > 0); }
+ if (header && launcher) new IntersectionObserver(entries => { headerVisible = entries[0].isIntersecting; updateFloatingCart(); }).observe(header);
  const itemsElement = dialog.querySelector('[data-cart-items]');
  const totalElement = dialog.querySelector('[data-cart-total]');
  const status = dialog.querySelector('[data-cart-status]');
@@ -30,13 +35,13 @@ export function initCart() {
   return [...unique.values()];
  }
  try { items = read(localStorage.getItem(key)); }
- catch (error) { storageIssue = true; notify('Не удалось прочитать сохранённую корзину. Сейчас она работает в памяти.'); }
+ catch (error) { storageIssue = true; notify('Не удалось загрузить сохранённую корзину. Новая корзина доступна до закрытия страницы.'); }
  function save() {
   try { localStorage.setItem(key, JSON.stringify(items)); }
   catch (error) { storageIssue = true; notify('Не удалось сохранить корзину. Она доступна до закрытия страницы.'); }
  }
  function updateStatus(message = '') {
-  status.textContent = message + (storageIssue ? ' Хранилище браузера недоступно или повреждено; корзина работает в памяти.' : '');
+  status.textContent = message + (storageIssue ? ' Корзину не удалось сохранить в браузере. Она доступна до закрытия страницы.' : '');
  }
  function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -56,6 +61,8 @@ export function initCart() {
   return button;
  }
  function render() {
+  updateFloatingCart();
+  dialog.querySelector('[data-cart-clear]').disabled = items.length === 0;
   itemsElement.replaceChildren();
   let total = 0;
   let hasDemo = false;
@@ -81,12 +88,15 @@ export function initCart() {
    if (offer) total += offer.price * item.quantity;
   }
   if (!items.length) itemsElement.append(element('p', 'cart__note', 'Корзина пока пуста. Добавьте зёрна или товары для дома.'));
+  dialog.dispatchEvent(new CustomEvent('cart:updated', {detail: {items: items.map(item => ({...item, expected_price: getOffer(catalog.get(item.id), item.weight)?.price || 0})), subtotal: total, demo: hasDemo, ready: loaded && !loading}}));
+
   totalElement.textContent = loaded ? (hasDemo ? 'Предварительный итог: ' : 'Итого: ') + money(total) : 'Проверяем цены…';
+ document.querySelectorAll('[data-cart-open]').forEach(button => button.setAttribute('aria-label', 'Открыть корзину, товаров: ' + items.reduce((sum, item) => sum + item.quantity, 0)));
   document.querySelectorAll('[data-cart-count]').forEach(count => { count.textContent = String(items.reduce((sum, item) => sum + item.quantity, 0)); });
  }
  async function refresh() {
   if (loading) return refreshPromise;
-  loading = true; refreshButton.disabled = true; dialog.setAttribute('aria-busy', 'true'); updateStatus('Проверяем актуальные цены…');
+  loading = true; render(); refreshButton.disabled = true; dialog.setAttribute('aria-busy', 'true'); updateStatus('Проверяем актуальные цены…');
   refreshPromise = (async () => {
    try {
     const response = await fetch(dialog.dataset.catalogUrl, {cache: 'no-store', headers: {Accept: 'application/json'}});
@@ -116,10 +126,10 @@ export function initCart() {
       }));
       if ([...select.options].some(option => option.value === previous)) select.value = previous;
      }
-     updateCardPrice(card);
     });
     updateStatus(oldLength !== items.length ? 'Цены обновлены. Недоступные товары убраны.' : 'Цены актуальны на момент проверки.');
    } catch (error) {
+    loaded = false;
     updateStatus('Не удалось обновить цены. Проверьте соединение и нажмите «Обновить цены».');
     notify('Не удалось проверить каталог. Корзина сохранена.');
    } finally {
@@ -128,19 +138,22 @@ export function initCart() {
   })();
   return refreshPromise;
  }
- function updateCardPrice(card) {
-  const select = card.querySelector('[data-package]');
-  if (!select?.selectedOptions.length) return;
-  const option = select.selectedOptions[0];
-  card.querySelector('[data-product-price]').textContent = money(Number(option.dataset.price));
-  card.querySelector('[data-product-unit]').textContent = Number(option.value) === 1000 ? '1 кг' : option.value + ' г';
- }
- document.querySelectorAll('[data-product-card]').forEach(card => {
-  const select = card.querySelector('[data-package]');
-  if (select) select.addEventListener('change', () => updateCardPrice(card));
+ dialog.addEventListener('cart:read', render);
+ dialog.addEventListener('cart:refresh', refresh);
+ dialog.addEventListener('cart:ordered', event => {
+  for (const ordered of event.detail) {
+   const existing = items.find(item => item.id === ordered.id && item.weight === ordered.weight && item.grind === ordered.grind);
+   if (existing) existing.quantity -= ordered.quantity;
+  }
+  items = items.filter(item => item.quantity > 0); save(); render();
  });
  document.querySelectorAll('[data-cart-open]').forEach(button => button.addEventListener('click', () => { dialog.showModal(); refresh(); }));
  dialog.querySelector('[data-cart-close]').addEventListener('click', () => dialog.close());
+ dialog.querySelector('[data-cart-clear]').addEventListener('click', () => {
+  items = []; save(); render();
+  dialog.querySelector('[data-cart-close]').focus();
+  notify('Корзина очищена.');
+ });
  refreshButton.addEventListener('click', refresh);
  document.querySelectorAll('[data-add-product]').forEach(button => button.addEventListener('click', async () => {
   if (!loaded) await refresh();

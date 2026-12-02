@@ -15,5 +15,6 @@ function getDatabase(): PDO
     $database = new PDO('sqlite:' . $path, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]);
     $database->exec('PRAGMA foreign_keys = ON');
     $database->exec('PRAGMA busy_timeout = 5000');
+    $database->exec('PRAGMA secure_delete = ON');
     return $database;
 }

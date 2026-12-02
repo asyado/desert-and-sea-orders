@@ -1,0 +1,5 @@
+<div class="visual-editor" data-visual-editor>
+<div class="visual-editor__bar" role="region" aria-label="Визуальный редактор"><strong>Тексты страницы</strong><button type="button" data-visual-preview aria-pressed="false">Предпросмотр</button><button type="button" data-visual-save disabled>Сохранить</button><button type="button" data-visual-reset disabled>Отменить изменения</button><a href="<?= e(siteUrl('admin/')) ?>" data-visual-exit>Выйти</a><span role="status" data-visual-status>Нажмите на выделенный текст</span></div>
+<textarea data-visual-state hidden><?= e(json_encode($state,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR)) ?></textarea>
+<dialog class="visual-editor__dialog" data-visual-confirm aria-labelledby="visual-confirm-title"><h2 id="visual-confirm-title">Отменить несохранённые изменения?</h2><button type="button" data-visual-stay>Продолжить редактирование</button><button type="button" data-visual-discard>Отменить изменения</button></dialog>
+</div>

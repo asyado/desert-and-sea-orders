@@ -1,0 +1,27 @@
+{
+    "checkedAt": "2026-12-02T09:41:57.491Z",
+    "number": "DS-261202-B0A30A32",
+    "id": 13,
+    "configured": true,
+    "recipient": "manager@example.test",
+    "customerEmailEmpty": true,
+    "adminVerified": true,
+    "mail": {
+        "id": "13KPDwMWqjajljqJ4a9enm",
+        "subject": "Заявка DS-261202-B0A30A32 получена",
+        "recipient": "manager@example.test",
+        "htmlAndText": true,
+        "protectedOrderLink": true,
+        "matches": 1
+    },
+    "automaticWorker": true,
+    "database": {
+        "customerEmailEmpty": true,
+        "managerQueueRows": 1,
+        "clientQueueRows": 0,
+        "state": "sent",
+        "attempts": 1,
+        "managerFlagEnabled": true,
+        "transport": "mailpit:1025"
+    }
+}

@@ -1,0 +1,27 @@
+.order-email { margin: 0; padding: 0; background: #f4f0e8; color: #183537; font: 15px/1.65 Arial, Helvetica, sans-serif; }
+.order-email__page { display: block; max-width: 620px; margin: 24px auto; padding: 16px; }
+.order-email__card { display: block; background: #fffefb; border: 1px solid #dce5df; border-radius: 16px; overflow: hidden; }
+.order-email__header { padding: 32px; background: #155d62; color: #ffffff; }
+.order-email__brand { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 2px; }
+.order-email__caption { margin: 6px 0 0; font-size: 13px; }
+.order-email__content { padding: 32px; }
+.order-email__title { margin: 0 0 14px; color: #155d62; font: 400 34px/1.2 Georgia, 'Times New Roman', serif; }
+.order-email__intro { margin: 0 0 14px; }
+.order-email__number { display: inline-block; margin: 0 0 14px; padding: 6px 14px; border-radius: 8px; background: #edf4f0; font-size: 13px; word-break: break-word; }
+.order-email__items { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 14px 0; font-size: 13px; }
+.order-email__items caption { text-align: left; padding-bottom: 14px; font-size: 15px; font-weight: 700; }
+.order-email__items th { text-align: left; padding: 6px 0; color: #526662; font-weight: 400; border-bottom: 1px solid #dce5df; }
+.order-email__items td { vertical-align: top; padding: 14px 0; border-bottom: 1px solid #dce5df; word-wrap: break-word; }
+.order-email__name { width: 58%; }
+.order-email__quantity { width: 14%; }
+.order-email__items .order-email__amount { width: 28%; text-align: right; }
+.order-email__variant { display: block; color: #526662; font-size: 12px; margin-top: 6px; }
+.order-email__sums { margin: 14px 0; font-size: 13px; }
+.order-email__sums p { margin: 6px 0; }
+.order-email__total { padding: 14px; background: #edf4f0; border-radius: 8px; color: #155d62; font-weight: 700; font-size: 20px; }
+.order-email__receiving { margin-top: 14px; padding-top: 14px; border-top: 1px solid #dce5df; font-size: 13px; }
+.order-email__receiving p { margin: 6px 0; }
+.order-email__note { color: #526662; font-size: 13px; margin: 14px 0 0; }
+.order-email__button { display: inline-block; background: #155d62; color: #ffffff; border-radius: 8px; padding: 14px; text-decoration: none; }
+.order-email__footer { text-align: center; color: #526662; font-size: 12px; padding: 14px; }
+@media screen and (max-width: 480px) { .order-email__page { margin: 0 auto; padding: 6px; } .order-email__header, .order-email__content { padding: 20px; } .order-email__title { font-size: 28px; } }

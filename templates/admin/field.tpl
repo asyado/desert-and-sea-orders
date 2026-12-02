@@ -10,6 +10,13 @@
 <input class="admin-field__input" id="<?= e($field['id']) ?>" name="<?= e($field['key']) ?>" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="<?= e($field['id']) ?>-error <?= e($field['id']) ?>-hint" <?= $field['error'] ? 'aria-invalid="true"' : '' ?>>
 <p class="admin-field__hint" id="<?= e($field['id']) ?>-hint">JPG, PNG, WebP · до 8 МБ и 20 Мп. Оставьте пустым, чтобы сохранить текущее фото. При ошибке формы выберите файл заново.</p>
 <label class="admin-field__label" for="<?= e($field['id']) ?>-alt">Описание изображения для доступности</label><input class="admin-field__input" id="<?= e($field['id']) ?>-alt" type="text" name="<?= e($field['key']) ?>_alt" value="<?= e($field['alt'] ?? '') ?>" maxlength="400">
+<?php if (!empty($field['gallery'])): ?>
+<label class="admin-field__label" for="<?= e($field['id']) ?>-gallery">Дополнительные фотографии (до двух)</label>
+<?php foreach (($field['value']['gallery'] ?? []) as $photo): ?><div class="admin-field__preview"><?php renderImage($photo, 'admin-field__image', '240px'); ?></div><?php endforeach ?>
+<input class="admin-field__input" type="file" id="<?= e($field['id']) ?>-gallery" name="<?= e($field['key']) ?>_gallery[]" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="<?= e($field['id']) ?>-gallery-hint <?= e($field['id']) ?>-error">
+<p class="admin-field__hint" id="<?= e($field['id']) ?>-gallery-hint">Выбранные файлы заменят дополнительные ракурсы. Пустое поле сохраняет их. Главное фото показывается первым.</p>
+<label class="admin-field__check" for="<?= e($field['id']) ?>-gallery-clear"><input id="<?= e($field['id']) ?>-gallery-clear" type="checkbox" name="<?= e($field['key']) ?>_gallery_clear" value="1">Удалить дополнительные фотографии</label>
+<?php endif ?>
 <?php else: ?><div class="admin-field__control"><input class="admin-field__input" id="<?= e($field['id']) ?>" type="<?= e($field['type'] === 'money' ? 'text' : $field['type']) ?>" name="<?= e($field['key']) ?>" value="<?= e($field['value']) ?>" autocomplete="<?= e($field['autocomplete'] ?? 'off') ?>" <?= !empty($field['readonly']) ? 'readonly' : '' ?> <?= !empty($field['required']) ? 'required' : '' ?> <?= $field['type'] === 'number' ? 'min="0" step="1"' : '' ?> <?= $field['type'] === 'money' ? 'inputmode="decimal"' : '' ?> aria-describedby="<?= e($field['id']) ?>-error" <?= $field['error'] ? 'aria-invalid="true"' : '' ?>>
 <?php if ($field['type'] === 'password'): ?><button class="admin-button admin-button--quiet" type="button" data-toggle-password="<?= e($field['id']) ?>" aria-pressed="false">Показать пароль</button><?php endif ?></div><?php endif ?>
 <?php endif ?>

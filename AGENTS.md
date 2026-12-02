@@ -130,7 +130,7 @@
 - Формы: `<label for>` у каждого поля, `autocomplete`, `aria-describedby` для ошибок, `type="submit"`.
 - `<img>`: всегда `alt`, `width`, `height`; загруженные картинки — только через
   `templates/components/responsive-image.tpl`. Для всей растровой графики обязателен `srcset` (адаптивные `w` + `sizes` либо фиксированные `1x/2x`), без апскейла; SVG не дублировать. Проверять DPR 1/2. См. [images.md](docs/modules/images.md).
-- `<button>` — для действий, `<a href>` — для навигации. `target="_blank"` только с `rel="noopener noreferrer"`.
+- `<button>` — для действий, `<a href>` — для навигации. Все внешние HTTP(S)-ссылки на другие сайты открываются в новой вкладке: `target="_blank"` и `rel="noopener noreferrer"`. Это относится и к ссылкам из настроек (Google Maps, соцсети, внешний магазин). Для `tel:` и `mailto:` новую вкладку не задавать: они запускают соответствующее приложение.
 - В своей разметке — `<strong>`/`<em>`, а не `<b>`/`<i>`. В пользовательском rich-text `<b>`/`<i>`
   допустимы (входят в белый список очистки в php.md).
 - Без inline-стилей и inline-JS. JS-хуки — `data-*` или `js-*`, не классы оформления. ID не для стилей.
@@ -198,24 +198,33 @@
 
 | Документ | Что описывает |
 |----------|---------------|
+| [customer-orders.md](docs/product/logic/customer-orders.md) | Заказы покупателей: доставка/самовывоз, статусы, тарифы, очередь и срок хранения |
 | [assets-build.md](docs/modules/assets-build.md) | Сборка CSS/JS, версии, dist и подготовка к публикации |
 | [home-screen.md](docs/modules/home-screen.md) | Manifest, иконки и добавление лендинга на домашний экран iPhone |
 | [admin.md](docs/modules/admin.md) | Редактирование контента, расписания, товаров и локальная корзина; заказы отложены |
+| [admin-dates-order.md](docs/modules/admin-dates-order.md) | Диапазоны особых дат, сообщение в hero и сортировка меню/товаров |
 
 ### Модули (`docs/modules/`)
 
 | Документ | Что описывает |
 |----------|---------------|
+| [local-docker.md](docs/modules/local-docker.md) | Самостоятельный локальный Docker, инициализация, тома и запуск после клонирования |
 | [images.md](docs/modules/images.md) | Адаптивные растровые варианты, srcset/sizes, Retina и ограничения исходников |
 | [landing-motion.md](docs/modules/landing-motion.md) | Декоративный бегун с кофе, появление секций, reduced motion |
 | [admin.md](docs/modules/admin.md) | PHP-админка, каталог с фасовками, авторизация, загрузки и корзина |
+| [admin-dates-order.md](docs/modules/admin-dates-order.md) | Диапазоны особых дат, сообщение в hero и сортировка меню/товаров |
+| [product-carousel.md](docs/modules/product-carousel.md) | Карусель посуды: drag мышью, нативный свайп и клавиатура |
+| [customer-orders.md](docs/modules/customer-orders.md) | Оформление, канбан с окном заказа и прямым переносом, ревизии и обезличивание |
 | [customizer.md](docs/modules/customizer.md) | Локальный Customizer: iframe, токены, варианты, история, импорт и экспорт |
+| [product-gallery.md](docs/modules/product-gallery.md) | Основные фото товаров, дополнительные ракурсы, viewer и поля админки |
+| [security-hardening.md](docs/modules/security-hardening.md) | Парольная политика, журналы, хранение и проверка параметров безопасности |
 
 ### Интеграции (`docs/integrations/`)
 
 | Документ | Что описывает |
 |----------|---------------|
 | [social-links.md](docs/integrations/social-links.md) | Ссылки на Facebook и Instagram, предоставленные пользователем |
+| [order-email.md](docs/integrations/order-email.md) | SMTP cURL, компактные настройки, HTML/text-письма, Mailpit, очередь и секреты |
 | [google-maps.md](docs/integrations/google-maps.md) | Ссылки на точный маршрут и иллюстративная карта-схема |
 
 ### Схема БД
@@ -237,3 +246,13 @@
 
 Не выбирай вариант молча — уточни у пользователя и после ответа исправь спеку,
 чтобы противоречие не повторилось.
+
+| [product-gallery.md](docs/modules/product-gallery.md) | Основные фото товаров, дополнительные ракурсы, viewer и поля админки |
+
+Модуль визуального редактирования: [visual-editor.md](docs/modules/visual-editor.md) — уникальные тексты лендинга, защищённый режим и сохранение settings.
+
+## Навыки проекта
+
+При запросе аудита безопасности, проверки защищённости или анализа защитных механизмов
+прочитай и применяй [security-audit](docs/skills/security-audit/SKILL.md).
+Это статический защитный аудит; исправления выполняются по отдельному запросу пользователя.

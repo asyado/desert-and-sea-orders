@@ -1,2 +1,1 @@
 <p><?php foreach ($hours as $hour): ?><span class="opening-hours__row"><?= e($hour['name']) ?> <?= $hour['closed'] ? 'закрыто' : e($hour['opens'] . '–' . $hour['closes']) ?></span><?php endforeach ?></p>
-<?php if ($exceptions): ?><p>Изменения расписания:</p><?php foreach ($exceptions as $exception): ?><p><?= e(date('d.m.Y', strtotime($exception['date']))) ?> · <?= e($exception['name']) ?>: <?= $exception['closed'] ? 'закрыто' : e($exception['opens'] . '–' . $exception['closes']) ?></p><?php endforeach ?><?php endif ?>

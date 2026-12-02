@@ -28,7 +28,7 @@ function validateAdminValues(array $fields, array $current, bool $settings = fal
         if ($type === 'email' && !filter_var($value, FILTER_VALIDATE_EMAIL)) $errors[$key] = 'Укажите корректный email.';
         if ($type === 'tel' && !preg_match('/^\+?[\d ()-]{7,30}$/D', $value)) $errors[$key] = 'Укажите телефон с кодом города или страны.';
         if ($type === 'url' && (!filter_var($value, FILTER_VALIDATE_URL) || !in_array(strtolower(parse_url($value, PHP_URL_SCHEME) ?? ''), ['http', 'https'], true))) $errors[$key] = 'Укажите полный адрес https:// или http://.';
-        if ($type === 'date') {
+        if ($type === 'date' && ($value !== '' || !empty($field['required']))) {
             $date = DateTimeImmutable::createFromFormat('!Y-m-d', $value);
             if (!$date || $date->format('Y-m-d') !== $value) $errors[$key] = 'Укажите существующую дату.';
         }
@@ -54,6 +54,10 @@ function validateAdminValues(array $fields, array $current, bool $settings = fal
         }
         $values['packages'] = json_encode((object)$packages, JSON_THROW_ON_ERROR);
     }
+    if (isset($fields['end_date'])) {
+        if (($values['end_date'] ?? '') === '') $values['end_date'] = $values['date'] ?? '';
+        if (!isset($errors['date']) && !isset($errors['end_date']) && $values['end_date'] < $values['date']) $errors['end_date'] = 'Последний день не может быть раньше начала периода.';
+    }
     if (isset($fields['opens']) && empty($values['closed']) && (empty($values['opens']) || empty($values['closes']) || $values['opens'] >= $values['closes'])) $errors['closes'] = 'Для рабочего дня задайте открытие раньше закрытия.';
     return [$values, $errors];
 }
@@ -63,6 +67,7 @@ function validateAdminImages(array $fields, array $current, array &$values, arra
         if (($field['type'] ?? '') !== 'image') continue;
         $image = $current[$key] ?? null;
         if (is_string($image) && $image !== '') $image = json_decode($image, true, 512, JSON_THROW_ON_ERROR);
+        $gallery = $image['gallery'] ?? [];
         try {
             if (isset($_FILES[$key]) && $_FILES[$key]['error'] !== UPLOAD_ERR_NO_FILE) {
                 $image = saveUploadedImage($_FILES[$key]);
@@ -71,6 +76,26 @@ function validateAdminImages(array $fields, array $current, array &$values, arra
             if (!$image) { $errors[$key] = 'Выберите изображение.'; continue; }
             $image['alt'] = postText($key . '_alt');
             if (strlen($image['alt']) > 1200) { $errors[$key] = 'Сократите описание изображения.'; continue; }
+            if (!empty($field['gallery'])) {
+                if (isset($_POST[$key . '_gallery_clear'])) $gallery = [];
+                $files = $_FILES[$key . '_gallery'] ?? null;
+                if ($files && is_array($files['error'])) {
+                    $indexes = array_keys(array_filter($files['error'], fn($error) => $error !== UPLOAD_ERR_NO_FILE));
+                    if (count($indexes) > 2) throw new DomainException('Выберите не больше двух дополнительных фото.');
+                    if ($indexes) {
+                        $gallery = [];
+                        foreach ($indexes as $index) {
+                            $upload = [];
+                            foreach (['name', 'type', 'tmp_name', 'error', 'size'] as $part) $upload[$part] = $files[$part][$index];
+                            $photo = saveUploadedImage($upload);
+                            $created[] = $photo;
+                            $photo['alt'] = $image['alt'] . ' — дополнительное фото ' . (count($gallery) + 1);
+                            $gallery[] = $photo;
+                        }
+                    }
+                }
+                $image['gallery'] = $gallery;
+            }
             $values[$key] = $settings ? $image : json_encode($image, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
         } catch (DomainException $error) { $errors[$key] = $error->getMessage(); }
     }

@@ -1,0 +1,10 @@
+.visual-editor__bar { position: sticky; top: 0; z-index: var(--visual-editor-z); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding: var(--space-sm); background: var(--aqua-dark); color: var(--paper); font: 14px/1.5 Arial,sans-serif; }
+.visual-editor { position: sticky; top: 0; z-index: var(--visual-editor-z); }
+.visual-editor button, .visual-editor a { padding: var(--space-xs) var(--space-sm); border: 1px solid var(--aqua); border-radius: var(--space-xs); background: var(--paper); color: var(--aqua-dark); cursor: pointer; font: inherit; }
+.visual-editor button:hover,.visual-editor a:hover { background: var(--aqua-soft); }
+.visual-editor button:active { opacity: .8; }
+.visual-editor button:disabled { opacity: .5; cursor: default; }
+.is-visual-editing [data-visual-key] { outline: 1px dashed var(--aqua); outline-offset: 3px; cursor: text; }
+.is-visual-editing [data-visual-key]:hover,.is-visual-editing [data-visual-key]:focus { outline: 2px solid var(--aqua-deep); background: var(--aqua-soft); color: var(--ink); }
+.visual-editor__dialog { max-width: calc(100% - 2rem); padding: var(--space-md); border: 1px solid var(--aqua-deep); background: var(--paper); color: var(--ink); }
+.visual-editor__dialog::backdrop { background: var(--visual-editor-overlay); }

@@ -1,0 +1,9 @@
+{
+  "checkedAt": "2026-12-02T10:17:12.374Z",
+  "environment": "Isolated SQLite + local Mailpit, Chromium",
+  "reports": [
+    "customer-orders.browser.js: ### Result\n{\"checkout\":\"DS-261202-FB1C1A35\",\"mobile\":true,\"admin\":true,\"consoleErrors\":[]}",
+    "admin-navigation-mail.browser.js: ### Result\n{\"headerSections\":[\"Заказы покупателей\",\"Контент сайта\",\"Редактировать на странице\",\"Почта SMTP\"],\"widths\":[1366,1280,320],\"activeLinks\":true,\"visualEditor\":true,\"mailOverview\":true,\"secretHidden\":true,\"localSmtpTest\":true}",
+    "smtp-test-dialog.browser.js: ### Result\n{\"visibleButton\":true,\"widths\":[1366,320],\"defaultRecipient\":true,\"validation\":true,\"keyboard\":true,\"focusRestored\":true,\"errorDialog\":true,\"recipientPreserved\":true}"
+  ]
+}

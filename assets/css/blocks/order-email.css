@@ -1,0 +1,27 @@
+.order-email { margin: 0; padding: 0; background: var(--order-email-bg); color: var(--order-email-ink); font: var(--order-email-body-size)/1.65 var(--order-email-body-font); }
+.order-email__page { display: block; max-width: var(--order-email-width); margin: var(--order-email-page-space) auto; padding: var(--order-email-gutter); }
+.order-email__card { display: block; background: var(--order-email-surface); border: var(--order-email-border-width) solid var(--order-email-border); border-radius: var(--order-email-radius); overflow: hidden; }
+.order-email__header { padding: var(--order-email-padding); background: var(--order-email-accent); color: var(--order-email-light); }
+.order-email__brand { margin: 0; font-size: var(--order-email-brand-size); font-weight: 700; letter-spacing: var(--order-email-tracking); }
+.order-email__caption { margin: var(--order-email-small-space) 0 0; font-size: var(--order-email-small-size); }
+.order-email__content { padding: var(--order-email-padding); }
+.order-email__title { margin: 0 0 var(--order-email-space); color: var(--order-email-accent); font: 400 var(--order-email-title-size)/1.2 var(--order-email-title-font); }
+.order-email__intro { margin: 0 0 var(--order-email-space); }
+.order-email__number { display: inline-block; margin: 0 0 var(--order-email-space); padding: var(--order-email-small-space) var(--order-email-space); border-radius: var(--order-email-small-radius); background: var(--order-email-panel); font-size: var(--order-email-small-size); word-break: break-word; }
+.order-email__items { width: 100%; border-collapse: collapse; table-layout: fixed; margin: var(--order-email-space) 0; font-size: var(--order-email-small-size); }
+.order-email__items caption { text-align: left; padding-bottom: var(--order-email-space); font-size: var(--order-email-body-size); font-weight: 700; }
+.order-email__items th { text-align: left; padding: var(--order-email-small-space) 0; color: var(--order-email-muted); font-weight: 400; border-bottom: var(--order-email-border-width) solid var(--order-email-border); }
+.order-email__items td { vertical-align: top; padding: var(--order-email-space) 0; border-bottom: var(--order-email-border-width) solid var(--order-email-border); word-wrap: break-word; }
+.order-email__name { width: 58%; }
+.order-email__quantity { width: 14%; }
+.order-email__items .order-email__amount { width: 28%; text-align: right; }
+.order-email__variant { display: block; color: var(--order-email-muted); font-size: var(--order-email-detail-size); margin-top: var(--order-email-small-space); }
+.order-email__sums { margin: var(--order-email-space) 0; font-size: var(--order-email-small-size); }
+.order-email__sums p { margin: var(--order-email-small-space) 0; }
+.order-email__total { padding: var(--order-email-space); background: var(--order-email-panel); border-radius: var(--order-email-small-radius); color: var(--order-email-accent); font-weight: 700; font-size: var(--order-email-total-size); }
+.order-email__receiving { margin-top: var(--order-email-space); padding-top: var(--order-email-space); border-top: var(--order-email-border-width) solid var(--order-email-border); font-size: var(--order-email-small-size); }
+.order-email__receiving p { margin: var(--order-email-small-space) 0; }
+.order-email__note { color: var(--order-email-muted); font-size: var(--order-email-small-size); margin: var(--order-email-space) 0 0; }
+.order-email__button { display: inline-block; background: var(--order-email-accent); color: var(--order-email-light); border-radius: var(--order-email-small-radius); padding: var(--order-email-space); text-decoration: none; }
+.order-email__footer { text-align: center; color: var(--order-email-muted); font-size: var(--order-email-detail-size); padding: var(--order-email-space); }
+@media screen and (max-width: 480px) { .order-email__page { margin: 0 auto; padding: var(--order-email-small-space); } .order-email__header, .order-email__content { padding: var(--order-email-mobile-padding); } .order-email__title { font-size: var(--order-email-mobile-title-size); } }

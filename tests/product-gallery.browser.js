@@ -1,0 +1,53 @@
+async page => {
+ const assert=(ok,message)=>{if(!ok)throw new Error(message);};
+ const errors=[]; page.on('pageerror',e=>errors.push(e.message));
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.setViewportSize({width:1440,height:1000});
+ await page.goto('http://localhost:8080/?qa=gallery');
+ await page.locator('#homeware').scrollIntoViewIfNeeded();
+ const photos=page.locator('[data-product-gallery]');
+ assert(await photos.count()===6,'Six product photos');
+ const srcs=await photos.locator('img').evaluateAll(imgs=>imgs.map(img=>img.getAttribute('src')));
+ assert(new Set(srcs).size===6,'All main images distinct');
+ const shirt=page.locator('[data-product-gallery="6"]');
+ await shirt.click();
+ const dialog=page.locator('[data-gallery-dialog]');
+ assert(await dialog.evaluate(el=>el.open),'Click opens gallery');
+ assert(await dialog.locator('.product-gallery__frame').count()===3,'Three tshirt views');
+ assert((await dialog.locator('.product-gallery__frame img').first().getAttribute('src')).includes('tshirt-'),'Named primary tshirt image');
+ await page.keyboard.press('ArrowRight');
+ assert(await dialog.locator('[data-gallery-count]').textContent()==='2 / 3','Keyboard next');
+ await dialog.locator('[data-gallery-thumbnails] button').nth(2).click();
+ assert(await dialog.locator('[data-gallery-count]').textContent()==='3 / 3','Thumbnail selection');
+ await page.keyboard.press('Escape');
+ assert(!await dialog.evaluate(el=>el.open),'Escape closes');
+ assert(await shirt.evaluate(el=>document.activeElement===el),'Focus restored');
+ await page.locator('[data-product-gallery="7"]').click();
+ assert(await dialog.locator('.product-gallery__frame').count()===2,'Both available apron views');
+ await dialog.locator('[data-gallery-close]').click();
+ const track=page.locator('[data-carousel-track]');
+ await track.evaluate(el=>el.scrollLeft=0);
+ const box=await page.locator('[data-product-gallery="4"]').boundingBox();
+ await page.mouse.move(box.x+box.width*.8,box.y+box.height*.5);
+ await page.mouse.down();
+ await page.mouse.move(box.x+box.width*.2,box.y+box.height*.5,{steps:8});
+ await page.mouse.up();
+ assert(await track.evaluate(el=>el.scrollLeft)>100,'Dragging photo scrolls carousel');
+ assert(!await dialog.evaluate(el=>el.open),'Dragging does not open gallery');
+ for (const width of [320,390,768]) {
+  await page.setViewportSize({width,height:850});
+  await page.locator('[data-product-gallery="6"]').click();
+  assert(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+1),'Gallery fits width '+width);
+  await page.keyboard.press('Escape');
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page fits '+width);
+ }
+ await page.setViewportSize({width:1440,height:1000});
+ await page.locator('#homeware').scrollIntoViewIfNeeded();
+ await track.evaluate(el=>el.scrollLeft=0);
+ await page.locator('#homeware').screenshot({path:'tests/.runtime/homeware-photos.png'});
+ await page.locator('[data-product-gallery="6"]').click();
+ await dialog.screenshot({path:'tests/.runtime/tshirt-gallery.png'});
+ await page.keyboard.press('Escape');
+ assert(errors.length===0,errors.join(';'));
+ return {result:'PASS: distinct main photos, 3 tshirt / 2 apron, keyboard, focus, drag, responsive widths',errors};
+}

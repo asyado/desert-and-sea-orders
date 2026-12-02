@@ -1,4 +1,0 @@
-.button { display: inline-flex; align-items: center; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-radius: var(--button-radius); color: var(--button-color); background: var(--button-bg); text-decoration: none; transition: background-color var(--button-transition); }
-.button:hover { background: var(--button-hover-bg); }
-.button:active { background: var(--button-active-bg); }
-@media (prefers-reduced-motion: reduce) { .button { transition: none; } }

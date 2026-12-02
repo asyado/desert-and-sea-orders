@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-12-02T08:52:28.420Z",
+  "environment": "Isolated SQLite + local Mailpit, Chromium",
+  "reports": [
+    "PHP lint: 79 files passed",
+    "Stage 1: 33 checks passed\nStages 1+2: 46 checks passed\nStages 1+2+2a: 67 checks passed\nAll server stages: 83 checks passed\nComplete customer-order coverage: 94 checks passed\nLocal/production demo coverage: 111 checks passed\nOrder variant presentation: 116 checks passed\nSimplified order UX: 123 checks passed\nPayment and delivery coverage: 136 checks passed\nDirect kanban moves: 159 checks passed\nMail overview coverage: 161 checks passed\nBranded email coverage: 173 checks passed",
+    "14 PHP integration checks passed",
+    "17 catalog checks passed; isolated database",
+    "19 date/order checks passed; isolated database.",
+    "PASS: six distinct photos, WebP dimensions, gallery preservation/removal/limit.",
+    "customer-orders.browser.js: ### Result\n{\"checkout\":\"DS-261202-EBBFA804\",\"mobile\":true,\"admin\":true,\"consoleErrors\":[]}",
+    "mail-design.browser.js: ### Result\n{\"twoColumnSmtp\":true,\"compactSave\":true,\"mobile\":true,\"collapsedHelp\":true,\"externalControlsPersist\":true,\"mailpitHtmlAndText\":true,\"receiptItemsAndTotal\":true,\"noExternalAssets\":true,\"emailAccessibility\":true}"
+  ],
+  "finalVerification": {
+    "serverChecks": 173,
+    "releaseFiles": 198,
+    "fullRegressionEarlierInTask": true,
+    "finalFocusedChecks": [
+      "customer-orders.browser.js",
+      "mail-design.browser.js"
+    ],
+    "actualMailpitHtmlPreview": true,
+    "workerRestarted": true,
+    "settingsUnchanged": true,
+    "previewRemoved": true,
+    "temporaryRunnerRemoved": true
+  }
+}

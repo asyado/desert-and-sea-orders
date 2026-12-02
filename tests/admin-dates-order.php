@@ -1,0 +1,74 @@
+<?php
+declare(strict_types=1);
+if (PHP_SAPI !== 'cli') exit;
+$directory = __DIR__ . '/.runtime/dates-order-' . bin2hex(random_bytes(4));
+mkdir($directory,0700,true);
+putenv('DS_STORAGE_DIR=' . $directory);
+exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(dirname(__DIR__) . '/bin/setup.php'), $output, $code);
+if ($code) throw new RuntimeException('Setup failed');
+require dirname(__DIR__) . '/app/core/bootstrap.php';
+require ROOT . '/app/models/admin-model.php';
+require ROOT . '/app/models/admin-order-model.php';
+require ROOT . '/app/models/hours-migration.php';
+require ROOT . '/app/helpers/hours.php';
+require ROOT . '/app/validators/admin-validator.php';
+$checks=0;
+function checkDateOrder(bool $condition,string $message): void { global $checks; if (!$condition) throw new RuntimeException($message); $checks++; }
+$database=getDatabase(); $definitions=require ROOT . '/config/admin.php';
+$database->exec('ALTER TABLE hour_exceptions DROP COLUMN end_date');
+$database->prepare('DELETE FROM schema_migrations WHERE name=?')->execute(['20261201-exception-ranges']);
+$database->prepare('INSERT INTO hour_exceptions(date,name,closed) VALUES(?,?,?)')->execute([date('Y-m-d'),'Existing notice',1]);
+checkDateOrder(migrateExceptionRanges(),'Old database migrated');
+$row=$database->query('SELECT * FROM hour_exceptions')->fetch();
+checkDateOrder($row['end_date']===$row['date'] && $row['name']==='Existing notice' && (int)$row['revision']===1,'Existing notice preserved');
+checkDateOrder(!migrateExceptionRanges(),'Migration idempotent');
+$fields=$definitions['exceptions']['fields'];
+$_POST=['date'=>'2026-12-10','end_date'=>'2026-12-09','name'=>'Vacation','closed'=>'1'];
+[, $errors]=validateAdminValues($fields,[]);
+checkDateOrder(isset($errors['end_date']),'Reversed range rejected');
+$_POST['end_date']=''; [$values,$errors]=validateAdminValues($fields,[]);
+checkDateOrder(!$errors && $values['end_date']==='2026-12-10','Blank end means single day');
+$_POST['date']='2026-02-30'; [, $errors]=validateAdminValues($fields,[]);
+checkDateOrder(isset($errors['date']),'Nonexistent date rejected');
+$_POST=['date'=>'2026-12-10','end_date'=>'2026-12-15','name'=>"Away\nBack soon",'opens'=>'10:00','closes'=>'09:00'];
+[, $errors]=validateAdminValues($fields,[]);
+checkDateOrder(isset($errors['closes']),'Invalid hours rejected');
+$database->exec('DELETE FROM hour_exceptions');
+$insert=$database->prepare('INSERT INTO hour_exceptions(date,end_date,name,closed,archived) VALUES(?,?,?,?,?)');
+$insert->execute([date('Y-m-d',strtotime('-10 days')),date('Y-m-d'),'Active range',1,0]);
+$insert->execute([date('Y-m-d',strtotime('+10 days')),date('Y-m-d',strtotime('+15 days')),'Future range',1,0]);
+$insert->execute([date('Y-m-d',strtotime('-20 days')),date('Y-m-d',strtotime('-1 day')),'Expired',1,0]);
+$insert->execute([date('Y-m-d',strtotime('+20 days')),date('Y-m-d',strtotime('+25 days')),'Archived',1,1]);
+$notices=prepareExceptionNotices(getUpcomingExceptions());
+checkDateOrder(array_column($notices,'name')===['Active range','Future range'],'Current inclusive and upcoming shown, expired/archive hidden');
+checkDateOrder(str_contains($notices[0]['date_label'],' — '),'Range formatted');
+$definition=$definitions['bean_products']; $before=getAdminOrderRows($definition);
+$ids=array_map('intval',array_column($before,'id')); $reverse=array_reverse($ids);
+$result=saveAdminOrder($definition,1,$reverse,getAdminOrderSnapshot($before));
+checkDateOrder(array_map('intval',array_column(getAdminOrderRows($definition),'id'))===$reverse,'Bean reorder saved');
+checkDateOrder(array_map('intval',array_column(getPublicCatalog(),'id'))!==[],'Public catalogue intact');
+try { saveAdminOrder($definition,1,$ids,getAdminOrderSnapshot($before)); checkDateOrder(false,'Must reject stale'); } catch(DomainException $e) { $checks++; }
+try { saveAdminOrder($definition,1,[$ids[0],$ids[0]],$result['snapshot']); checkDateOrder(false,'Must reject duplicates'); } catch(InvalidArgumentException $e) { $checks++; }
+$all=getAdminOrderRows($definitions['products']); $allIds=array_map('intval',array_column($all,'id')); $swapped=$allIds;
+$beans=array_keys(array_filter($all,fn($row)=>$row['group_key']==='beans'));
+$home=array_keys(array_filter($all,fn($row)=>$row['group_key']==='homeware'));
+[$swapped[$beans[0]],$swapped[$home[0]]]=[$swapped[$home[0]],$swapped[$beans[0]]];
+try { saveAdminOrder($definitions['products'],1,$swapped,getAdminOrderSnapshot($all)); checkDateOrder(false,'Must reject cross category'); } catch(InvalidArgumentException $e) { $checks++; }
+checkDateOrder(getAdminOrderSnapshot(getAdminOrderRows($definitions['products']))===getAdminOrderSnapshot($all),'Rejected reorder rolls back');
+$menu=getAdminOrderRows($definitions['menu']);
+$menuIds=array_map('intval',array_column($menu,'id'));
+$firstGroup=$menu[0]['group_key']; $indexes=array_keys(array_filter($menu,fn($row)=>$row['group_key']===$firstGroup));
+[$menuIds[$indexes[0]],$menuIds[$indexes[1]]]=[$menuIds[$indexes[1]],$menuIds[$indexes[0]]];
+saveAdminOrder($definitions['menu'],1,array_slice($menuIds,0,20),getAdminOrderSnapshot($menu));
+checkDateOrder((int)getPublicMenu()[0]['items'][0]['id']===$menuIds[0],'Menu public order updated');
+$insertBeans=$database->prepare("INSERT INTO products(name,category,price,image,position) SELECT ?, category, price, image, ? FROM products WHERE id=?");
+for ($number=0;$number<27;$number++) $insertBeans->execute(['Extra '.$number,100+$number,$ids[0]]);
+$allBeans=getAdminOrderRows($definition); $allBeanIds=array_map('intval',array_column($allBeans,'id'));
+$secondPage=array_reverse(array_slice($allBeanIds,20,20));
+saveAdminOrder($definition,2,$secondPage,getAdminOrderSnapshot($allBeans));
+$updatedIds=array_map('intval',array_column(getAdminOrderRows($definition),'id'));
+checkDateOrder(array_slice($updatedIds,0,20)===array_slice($allBeanIds,0,20),'First page unchanged by second-page reorder');
+checkDateOrder(array_slice($updatedIds,20,20)===$secondPage && count($updatedIds)===30,'Second page saved without losing rows');
+$hash=getAdminOrderSnapshot(getAdminOrderRows($definition));
+try { saveAdminOrder($definition,PHP_INT_MAX,$secondPage,$hash); checkDateOrder(false,'Must reject nonexistent page'); } catch(InvalidArgumentException $e) { $checks++; }
+echo "$checks date/order checks passed; isolated database.\n";

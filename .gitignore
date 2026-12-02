@@ -11,3 +11,23 @@
 /tests/.runtime/
 
 /qa-catalog-preview/
+/qa-customer-orders-preview/
+
+# Local configuration and private artifacts
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+*.db-*
+*.secret
+*.key
+*.pem
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+node_modules/
+/qa-*/

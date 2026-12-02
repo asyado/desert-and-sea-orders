@@ -1,0 +1,36 @@
+services:
+  webserver:
+    environment:
+      DS_STORAGE_DIR: /var/lib/desert-sea
+      DS_ENV: local
+    volumes:
+      - orders-data:/var/lib/desert-sea
+  mailpit:
+    environment:
+      MP_DATABASE: /data/mailpit.db
+      MP_MAX_AGE: 7d
+      MP_IGNORE_DUPLICATE_IDS: 'true'
+    volumes:
+      - mailpit-data:/data
+  order-worker:
+    image: desert-sea-webserver
+    container_name: desert-sea-order-worker
+    restart: unless-stopped
+    user: www-data
+    entrypoint: ["php", "/var/www/html/bin/run-order-worker.php"]
+    environment:
+      DS_STORAGE_DIR: /var/lib/desert-sea
+      DS_ENV: local
+    volumes:
+      - ${DOCUMENT_ROOT}:/var/www/html:ro
+      - orders-data:/var/lib/desert-sea
+    depends_on:
+      - webserver
+      - mailpit
+volumes:
+  mailpit-data:
+    external: true
+    name: desert-sea-mailpit-data
+  orders-data:
+    external: true
+    name: desert-sea-orders-data
